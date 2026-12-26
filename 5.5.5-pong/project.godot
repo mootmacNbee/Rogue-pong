@@ -19,7 +19,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Pong With Nother Level"
-config/description="a fast paced virson of pong in the form of a rouglite with upgrade multible enmeys and more to discover"
+config/description="a fast paced verson of pong in the form of a rouglite with upgrade multible enmeys and more to discover"
 config/version="bata"
 config/tags=PackedStringArray("arther=nathan", "credits_nathan,_josiah", "on_itch.io", "ponglike", "rouglite")
 run/main_scene="uid://cpvx0dvuc8xox"
