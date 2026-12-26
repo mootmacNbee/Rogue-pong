@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://ce4oxj2ssnsg6"]
+
+[ext_resource type="Script" uid="uid://deg3indya3qu7" path="res://scene_trasion.gd" id="1_ea74x"]
+
+[sub_resource type="Animation" id="Animation_xu2nn"]
+resource_name = "tran"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.333333, 0.533333, 0.766667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.105882), Color(1, 1, 1, 0.25098), Color(1, 1, 1, 0.376471), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ea74x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.105882)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mn2so"]
+_data = {
+&"RESET": SubResource("Animation_ea74x"),
+&"tran": SubResource("Animation_xu2nn")
+}
+
+[node name="scene trasion" type="CanvasLayer"]
+script = ExtResource("1_ea74x")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0.105882)
+offset_right = 1150.0
+offset_bottom = 650.0
+color = Color(1, 0.294118, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_mn2so")
+}

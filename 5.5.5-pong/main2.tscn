@@ -1,0 +1,686 @@
+[gd_scene format=3 uid="uid://wx8iyx8jr47m"]
+
+[ext_resource type="Script" uid="uid://cc5ip6yrqbsia" path="res://main_2.gd" id="1_pefwr"]
+[ext_resource type="Texture2D" uid="uid://ipkfsfd8gjm5" path="res://pixil-frame-0-17.png" id="2_pefwr"]
+[ext_resource type="Script" uid="uid://ci4b2h8a0refx" path="res://player.gd" id="3_rpa23"]
+[ext_resource type="Script" uid="uid://ds63gqlycv0u" path="res://enmey.gd" id="4_rol5h"]
+[ext_resource type="Shader" uid="uid://ck0hkpisaj6gr" path="res://shaders/paddle.tres" id="5_vdxg2"]
+[ext_resource type="Script" uid="uid://cm7kwadjxhyrw" path="res://ball.gd" id="6_jfsao"]
+[ext_resource type="Script" uid="uid://bphhi5d3axwap" path="res://yellow.gd" id="7_sfdux"]
+[ext_resource type="Script" uid="uid://17iweahvkpcc" path="res://balltype.gd" id="8_8jpxv"]
+[ext_resource type="AudioStream" uid="uid://dmn03pyivxhp3" path="res://hit 4.wav" id="9_irhcr"]
+[ext_resource type="Script" uid="uid://cyvcx8of1fmji" path="res://ballt.gd" id="10_k8w7c"]
+[ext_resource type="Texture2D" uid="uid://ttmo6pbeoro1" path="res://2d sprites/1780339376251.png" id="10_rpa23"]
+[ext_resource type="Script" uid="uid://c0fx3ax81ua4j" path="res://xp.gd" id="11_jhdxo"]
+[ext_resource type="PackedScene" uid="uid://cvbkdo215p803" path="res://upgrade.tscn" id="12_dacrv"]
+[ext_resource type="Texture2D" uid="uid://bfefhwo4hw6be" path="res://pixil-frame-0-18.png" id="12_rol5h"]
+[ext_resource type="Script" uid="uid://bh4420e2ny8mn" path="res://enmey_spawn.gd" id="13_mhlit"]
+[ext_resource type="AudioStream" uid="uid://bi56tynayuki6" path="res://underground.mp3" id="16_pefwr"]
+[ext_resource type="Script" uid="uid://m7f6qspbtjbh" path="res://sdsdsdsdsdsd.gd" id="19_ro46v"]
+[ext_resource type="Script" uid="uid://ci3478c8q4kfl" path="res://timer.gd" id="20_lsx6y"]
+[ext_resource type="Script" uid="uid://bhu6ksdubitci" path="res://pause_menu.gd" id="21_vmkl8"]
+[ext_resource type="Texture2D" uid="uid://br8rogofumaxk" path="res://2d sprites/hart.png" id="22_vfcr6"]
+[ext_resource type="Script" uid="uid://bnjugyrtg3q0p" path="res://helath_1.gd" id="23_o1nar"]
+[ext_resource type="Texture2D" uid="uid://ddjd1o0d2go70" path="res://pixil-frame-0-20.png" id="26_vdxg2"]
+[ext_resource type="Texture2D" uid="uid://vjd2nbjm5i0w" path="res://pixil-frame-0-21.png" id="27_jfsao"]
+
+[sub_resource type="Environment" id="Environment_ycdy4"]
+background_mode = 1
+background_energy_multiplier = 0.0
+ambient_light_source = 1
+ambient_light_color = Color(1, 0.833333, 0, 1)
+ambient_light_energy = 16.0
+reflected_light_source = 1
+glow_levels/1 = 15.0
+glow_levels/2 = 15.0
+glow_levels/3 = 15.0
+adjustment_enabled = true
+adjustment_brightness = 0.0
+
+[sub_resource type="Gradient" id="Gradient_2cqfq"]
+offsets = PackedFloat32Array(0, 0.006024096, 0.012048192, 0.19879518, 0.22289157, 0.5903614, 0.8493976, 0.85542166, 0.9879518, 1)
+colors = PackedColorArray(0.46135613, 0, 0, 1, 0.46135613, 0, 0, 1, 0.4120263, 0.34787765, 1.203269e-07, 1, 0, 0, 0, 1, 0.17310575, 0, 0, 1, 0.25632587, 0.33867416, 1.92523e-07, 1, 0.30800986, 0.08466852, 4.8130744e-08, 1, 0.32523787, 0, 0, 1, 0.4178121, 0.37106934, 1.2834865e-07, 1, 0.4640993, 0.55660415, 1.92523e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yaehf"]
+gradient = SubResource("Gradient_2cqfq")
+use_hdr = true
+fill_from = Vector2(0, 0.48076877)
+fill_to = Vector2(1, 0.4515446)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2cqfq"]
+gradient = SubResource("Gradient_2cqfq")
+use_hdr = true
+fill_from = Vector2(1, 0.44185168)
+fill_to = Vector2(0.36459464, 0.39798632)
+
+[sub_resource type="GDScript" id="GDScript_82xsv"]
+script/source = "extends ColorRect
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(37.373535, 234.09897)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(57.25583, 274.55966)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vivmo"]
+render_priority = 0
+shader = ExtResource("5_vdxg2")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w48qg"]
+radius = 21.5412
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2cqfq"]
+render_priority = 0
+shader = ExtResource("5_vdxg2")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yaehf"]
+load_path = "res://.godot/imported/ball.png-9a4ca347acb7532f6ae347744a6b04f7.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vivmo"]
+radius = 23.297
+
+[sub_resource type="Curve" id="Curve_2cqfq"]
+_data = [Vector2(0.046519108, 0.07058036), 0.0, 0.0, 0, 0, Vector2(0.48706555, 0.8657339), 0.0, 0.0, 0, 0, Vector2(0.99441963, 0.056926966), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(1154.63, 344.68735)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w48qg"]
+size = Vector2(1154.63, 287.61523)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_getpj"]
+size = Vector2(996.45056, 4847)
+
+[sub_resource type="Gradient" id="Gradient_d13ii"]
+offsets = PackedFloat32Array(0, 0.99698794)
+colors = PackedColorArray(0, 0, 0, 1, 0.5113757, 0.52949303, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_074og"]
+gradient = SubResource("Gradient_d13ii")
+fill_from = Vector2(0.92643076, 0.5309975)
+fill_to = Vector2(1, 0.5309975)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(105.02119, 4847)
+
+[sub_resource type="Gradient" id="Gradient_1u8w0"]
+colors = PackedColorArray(0, 0, 0, 1, 0.50980395, 0.5294118, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cegan"]
+gradient = SubResource("Gradient_1u8w0")
+fill_from = Vector2(0.04437907, 0.52818656)
+fill_to = Vector2(0, 0.52818656)
+
+[sub_resource type="Animation" id="Animation_2cqfq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yaehf"]
+resource_name = "end"
+length = 1.2333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.44, 0.65, 0.79, 0.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.136), Color(1, 1, 1, 0.289), Color(1, 1, 1, 0.52900004), Color(1, 1, 1, 0.92600006), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_074og"]
+_data = {
+&"RESET": SubResource("Animation_2cqfq"),
+&"end": SubResource("Animation_yaehf")
+}
+
+[sub_resource type="Gradient" id="Gradient_cegan"]
+offsets = PackedFloat32Array(0, 0.019563444, 0.59028375, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.41493177, 0, 0, 1, 0.90234375, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_82xsv"]
+gradient = SubResource("Gradient_cegan")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(0.23224624, 0)
+
+[sub_resource type="Curve2D" id="Curve2D_ycdy4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1139, 92, 0, 0, 0, 0, 1142, 576, 0, 0, 0, 0, 1142, 353)
+}
+point_count = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_w48qg"]
+font_size = 150
+font_color = Color(1, 0.2862241, 0.22426015, 1)
+outline_size = 50
+outline_color = Color(0.23690799, 0.05892892, 0.059000805, 1)
+stacked_outline_count = 3
+stacked_outline_0/size = 25
+stacked_outline_0/color = Color(0.26244184, 0, 0, 1)
+stacked_outline_1/size = 10
+stacked_outline_1/color = Color(0.40863404, 0, 0, 1)
+stacked_outline_2/size = 5
+stacked_outline_2/color = Color(0.56757206, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vivmo"]
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_b56i2"]
+font_size = 40
+
+[node name="main" type="Sprite2D" unique_id=1898111919]
+editor_description = "this is the play zone"
+position = Vector2(2, 0)
+script = ExtResource("1_pefwr")
+metadata/_edit_vertical_guides_ = [3501.0, -1067.0]
+metadata/_edit_horizontal_guides_ = [322.0]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1714728104]
+environment = SubResource("Environment_ycdy4")
+
+[node name="bckground" type="Sprite2D" parent="." unique_id=946303783]
+position = Vector2(589.5, 356.50003)
+scale = Vector2(11.61, 5.7300005)
+texture = ExtResource("2_pefwr")
+
+[node name="upper wall" type="Sprite2D" parent="." unique_id=349149979]
+z_index = 2
+position = Vector2(565.3449, -569.55536)
+rotation = -1.5725417
+scale = Vector2(20.65609, 23.268997)
+texture = SubResource("GradientTexture2D_yaehf")
+metadata/_edit_use_anchors_ = true
+
+[node name="lower wall" type="Sprite2D" parent="." unique_id=1652005269]
+z_index = 2
+position = Vector2(601.82983, 1334.142)
+rotation = -1.5725417
+scale = Vector2(22.7059, 21.020412)
+texture = SubResource("GradientTexture2D_2cqfq")
+metadata/_edit_use_anchors_ = true
+
+[node name="player" type="StaticBody2D" parent="." unique_id=2110435650]
+editor_description = "this is the white player node"
+position = Vector2(68, 338)
+scale = Vector2(0.282969, 0.410083)
+script = ExtResource("3_rpa23")
+
+[node name="charecterbody" type="ColorRect" parent="player" unique_id=1920943722]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -103.0
+offset_right = 40.0
+offset_bottom = 133.0
+grow_vertical = 2
+script = SubResource("GDScript_82xsv")
+metadata/_edit_use_anchors_ = true
+
+[node name="Collision" type="CollisionShape2D" parent="player" unique_id=1642303262]
+position = Vector2(20.186768, 14.631165)
+scale = Vector2(1, 0.9999998)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="ball bounce" type="Area2D" parent="player" unique_id=1509620302]
+position = Vector2(-3.533956, -4.8770614)
+scale = Vector2(0.72120994, 0.85066164)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/ball bounce" unique_id=1112451730]
+position = Vector2(33.527954, 23.251404)
+scale = Vector2(1.0000005, 0.99999994)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="enmey" type="StaticBody2D" parent="." unique_id=1063329728]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(1028, 340.00003)
+scale = Vector2(0.282969, 0.410083)
+script = ExtResource("4_rol5h")
+
+[node name="enmeybody" type="ColorRect" parent="enmey" unique_id=1625686219]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -103.0
+offset_right = 40.0
+offset_bottom = 133.0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enmey" unique_id=1155616446]
+position = Vector2(20, 15)
+scale = Vector2(1, 0.99999994)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="ball bounce" type="Area2D" parent="enmey" unique_id=549540328]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enmey/ball bounce" unique_id=751399103]
+position = Vector2(20.371582, 20.727478)
+scale = Vector2(1, 0.9999998)
+shape = SubResource("RectangleShape2D_1bvp3")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="ball" type="CharacterBody2D" parent="." unique_id=1008292846]
+material = SubResource("ShaderMaterial_vivmo")
+position = Vector2(544, 300)
+scale = Vector2(0.4, 0.480002)
+script = ExtResource("6_jfsao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball" unique_id=729964650]
+position = Vector2(18.5001, 19.5)
+shape = SubResource("CircleShape2D_w48qg")
+
+[node name="flame red" type="CPUParticles2D" parent="ball" unique_id=1576982205]
+position = Vector2(15, 18.7499)
+scale = Vector2(3.75, 3.12499)
+emitting = false
+amount = 20
+lifetime = 1.12
+emission_shape = 1
+emission_sphere_radius = 1.5
+spread = 180.0
+gravity = Vector2(-100, 0)
+initial_velocity_max = 10.0
+linear_accel_max = 94.85
+radial_accel_max = 15.65
+angle_max = 720.0
+scale_amount_min = 6.2
+scale_amount_max = 6.2
+color = Color(0.978154, 0.458004, 0.0110112, 1)
+anim_speed_max = 97.65
+script = ExtResource("7_sfdux")
+
+[node name="flame yellow" type="CPUParticles2D" parent="ball" unique_id=285241952]
+position = Vector2(15, 18.7499)
+scale = Vector2(3.75, 3.12499)
+emitting = false
+amount = 20
+lifetime = 1.12
+emission_shape = 1
+emission_sphere_radius = 1.5
+spread = 180.0
+gravity = Vector2(-100, 0)
+initial_velocity_max = 10.0
+linear_accel_max = 94.85
+radial_accel_max = 15.65
+angle_max = 720.0
+scale_amount_min = 6.2
+scale_amount_max = 6.2
+color = Color(1, 0.933333, 0, 1)
+anim_speed_max = 97.65
+script = ExtResource("7_sfdux")
+
+[node name="ball sprite" type="Sprite2D" parent="ball" unique_id=1462583462]
+material = SubResource("ShaderMaterial_2cqfq")
+position = Vector2(20, 20.8333)
+scale = Vector2(3.75, 3.12499)
+texture = SubResource("CompressedTexture2D_yaehf")
+script = ExtResource("8_8jpxv")
+
+[node name="hitsound" type="AudioStreamPlayer2D" parent="ball" unique_id=2101154287]
+stream = ExtResource("9_irhcr")
+max_distance = 4096.0
+
+[node name="score" type="Area2D" parent="ball" unique_id=2133440331]
+position = Vector2(0, 6.2499743)
+rotation = -0.05977244
+scale = Vector2(0.9595816, 0.7968078)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball/score" unique_id=1863268774]
+position = Vector2(17.5, 18.9583)
+shape = SubResource("CircleShape2D_vivmo")
+
+[node name="movment trail" type="CPUParticles2D" parent="ball" unique_id=2042762364]
+position = Vector2(-2.5, 16.66658)
+scale = Vector2(0.70742255, 0.85433614)
+emitting = false
+amount = 20
+texture = ExtResource("10_rpa23")
+lifetime = 1.5
+one_shot = true
+speed_scale = 4.49
+gravity = Vector2(-100, 0)
+initial_velocity_max = 139.59
+angular_velocity_max = 332.61
+linear_accel_max = 100.0
+radial_accel_min = -57.29
+radial_accel_max = -57.29
+scale_amount_curve = SubResource("Curve_2cqfq")
+hue_variation_max = 1.0
+anim_speed_max = 28.61
+script = ExtResource("10_k8w7c")
+
+[node name="enmey trail" type="CPUParticles2D" parent="ball" unique_id=1657418100]
+position = Vector2(37.5, 20.83323)
+scale = Vector2(0.70742255, 0.85433614)
+emitting = false
+amount = 20
+texture = ExtResource("12_rol5h")
+lifetime = 1.5
+one_shot = true
+speed_scale = 5.0
+gravity = Vector2(100, 0)
+initial_velocity_max = 139.59
+angular_velocity_max = 332.61
+linear_accel_max = 100.0
+radial_accel_min = -57.29
+radial_accel_max = -57.29
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("Curve_2cqfq")
+color = Color(1, 0, 0, 1)
+hue_variation_max = 1.0
+anim_speed_max = 28.61
+script = ExtResource("10_k8w7c")
+
+[node name="top wall bounce" type="StaticBody2D" parent="." unique_id=1957223353]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top wall bounce" unique_id=1172745666]
+position = Vector2(578.313, -74.343666)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="lower bounce" type="StaticBody2D" parent="." unique_id=347602268]
+position = Vector2(0, 844)
+scale = Vector2(1, 1.2450415)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lower bounce" unique_id=912064078]
+position = Vector2(578.3125, -51.366577)
+scale = Vector2(0.99999976, 0.9999999)
+shape = SubResource("RectangleShape2D_w48qg")
+
+[node name="damage zone" type="Area2D" parent="." unique_id=732417828]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage zone" unique_id=268776875]
+position = Vector2(-552.765, -12.5)
+scale = Vector2(1.1947104, 25.600004)
+shape = SubResource("RectangleShape2D_getpj")
+
+[node name="right wall" type="Sprite2D" parent="damage zone" unique_id=1034856451]
+position = Vector2(-1364.5, 212.99998)
+scale = Vector2(43.98437, 35.3125)
+texture = SubResource("GradientTexture2D_074og")
+
+[node name="scoring zone" type="Area2D" parent="." unique_id=1766211371]
+position = Vector2(1235, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scoring zone" unique_id=764095316]
+position = Vector2(-40.5, 319.5)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="left wall" type="Sprite2D" parent="scoring zone" unique_id=482278409]
+position = Vector2(1441.8569, 240.5)
+scale = Vector2(47.56698, 32.015625)
+texture = SubResource("GradientTexture2D_cegan")
+
+[node name="ball starting area" type="Marker2D" parent="." unique_id=1062823327]
+position = Vector2(551, 309)
+scale = Vector2(0.4, 0.480002)
+
+[node name="xp bar" type="HSlider" parent="." unique_id=682729866]
+z_index = 2
+anchors_preset = -1
+anchor_top = -47.0
+anchor_bottom = 7.717163
+offset_left = 63.0
+offset_top = 79.0
+offset_right = 1217.0
+offset_bottom = 119.0
+scale = Vector2(0.91390765, 0.85896254)
+step = 0.0
+editable = false
+scrollable = false
+script = ExtResource("11_jhdxo")
+metadata/_edit_use_anchors_ = true
+
+[node name="score amount" type="Label" parent="." unique_id=1116230754]
+editor_description = "broken"
+visible = false
+offset_left = 580.0
+offset_top = 488.0
+offset_right = 932.0
+offset_bottom = 568.0
+text = "     0"
+metadata/_edit_use_anchors_ = true
+
+[node name="scores text" type="Label" parent="." unique_id=1196721395]
+editor_description = "broken"
+visible = false
+offset_left = 448.0
+offset_top = 486.0
+offset_right = 800.0
+offset_bottom = 566.0
+text = "     score[  ]"
+metadata/_edit_use_anchors_ = true
+
+[node name="mobile down" type="Button" parent="." unique_id=856015608]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 7.0
+offset_top = 323.0
+offset_right = 1178.0
+offset_bottom = 659.0
+
+[node name="mobile up" type="Button" parent="." unique_id=29057637]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 1171.0
+offset_bottom = 336.0
+
+[node name="upgrade" parent="." unique_id=1332035365 instance=ExtResource("12_dacrv")]
+visible = false
+z_index = 1
+
+[node name="end animationplayer" type="AnimationPlayer" parent="." unique_id=409286771]
+root_node = NodePath("../end sprite")
+libraries/ = SubResource("AnimationLibrary_074og")
+
+[node name="end sprite" type="Sprite2D" parent="." unique_id=2060960256]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(609, 358)
+scale = Vector2(20.312498, 10.515625)
+texture = SubResource("GradientTexture2D_82xsv")
+
+[node name="enmey spawn" type="Path2D" parent="." unique_id=1800541555]
+curve = SubResource("Curve2D_ycdy4")
+script = ExtResource("13_mhlit")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="enmey spawn" unique_id=492707914]
+unique_name_in_owner = true
+position = Vector2(1139, 92)
+rotation = 1.5645981
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="enmey spawn" unique_id=6593070]
+unique_name_in_owner = true
+position = Vector2(1139, 92)
+rotation = 1.5645981
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="enmey spawn" unique_id=1088158953]
+unique_name_in_owner = true
+position = Vector2(1139, 92)
+rotation = 1.5645981
+
+[node name="Timer" type="Timer" parent="enmey spawn" unique_id=1033725643]
+wait_time = 5.0
+autostart = true
+
+[node name="Timer2" type="Timer" parent="enmey spawn" unique_id=326683968]
+wait_time = 15.0
+autostart = true
+
+[node name="Timer3" type="Timer" parent="enmey spawn" unique_id=1625132933]
+wait_time = 13.0
+autostart = true
+
+[node name="Timer4" type="Timer" parent="enmey spawn" unique_id=506977902]
+wait_time = 14.0
+autostart = true
+
+[node name="waves" type="Timer" parent="enmey spawn" unique_id=2048777083]
+wait_time = 45.0
+autostart = true
+
+[node name="wave_end" type="Label" parent="enmey spawn" unique_id=1597886821]
+visible = false
+offset_left = 3.0
+offset_top = 205.0
+offset_right = 1159.0
+offset_bottom = 825.0
+text = "next wave"
+label_settings = SubResource("LabelSettings_w48qg")
+horizontal_alignment = 1
+
+[node name="time" type="Label" parent="enmey spawn" unique_id=1319105367]
+offset_left = 430.0
+offset_top = 87.0
+offset_right = 730.0
+offset_bottom = 195.0
+label_settings = SubResource("LabelSettings_vivmo")
+
+[node name="camera" type="Camera2D" parent="." unique_id=1095859055]
+position = Vector2(605, 383)
+zoom = Vector2(0.875, 0.875)
+
+[node name="background music" type="AudioStreamPlayer2D" parent="." unique_id=2057667746]
+stream = ExtResource("16_pefwr")
+autoplay = true
+max_polyphony = 5
+
+[node name="ballspawn zone" type="Marker2D" parent="." unique_id=348564403]
+position = Vector2(575, 352)
+
+[node name="timer" type="Label" parent="." unique_id=1686327030]
+visible = false
+offset_left = 540.0
+offset_top = 244.0
+offset_right = 580.0
+offset_bottom = 299.0
+text = "5"
+label_settings = SubResource("LabelSettings_b56i2")
+script = ExtResource("19_ro46v")
+
+[node name="Timer" type="Timer" parent="." unique_id=1803384872]
+wait_time = 5.0
+script = ExtResource("20_lsx6y")
+
+[node name="pause_menu" type="ColorRect" parent="." unique_id=606945253]
+visible = false
+modulate = Color(1, 1, 1, 0.47200003)
+top_level = true
+offset_left = 58.0
+offset_top = 127.0
+offset_right = 1130.0
+offset_bottom = 582.0
+color = Color(0.26657522, 0.2665752, 0.2665752, 1)
+script = ExtResource("21_vmkl8")
+
+[node name="back button" type="Button" parent="pause_menu" unique_id=392212756]
+top_level = true
+layout_mode = 0
+offset_left = 74.0
+offset_top = 488.0
+offset_right = 268.0
+offset_bottom = 567.0
+text = "back"
+
+[node name="exit" type="Button" parent="pause_menu" unique_id=280325445]
+top_level = true
+layout_mode = 0
+offset_left = 71.0
+offset_top = 135.0
+offset_right = 105.0
+offset_bottom = 196.0
+text = "x"
+
+[node name="helath1" type="Sprite2D" parent="." unique_id=2111657825]
+position = Vector2(76, 575)
+scale = Vector2(3.9979556, 3.0754168)
+texture = ExtResource("22_vfcr6")
+script = ExtResource("23_o1nar")
+
+[node name="hp2" type="Sprite2D" parent="helath1" unique_id=476675589]
+position = Vector2(16.758566, -0.3251592)
+texture = ExtResource("22_vfcr6")
+
+[node name="hp3" type="Sprite2D" parent="helath1" unique_id=1435367347]
+position = Vector2(34.017387, 0)
+texture = ExtResource("22_vfcr6")
+
+[node name="pause" type="Button" parent="." unique_id=563164105]
+visible = false
+anchors_preset = -1
+anchor_bottom = 1.0
+offset_left = 87.0
+offset_top = 123.0
+offset_right = 103.0
+offset_bottom = 138.0
+disabled = true
+text = "PAUSE"
+flat = true
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1759548108]
+offset_left = 442.0
+offset_top = 141.0
+offset_right = 700.0
+offset_bottom = 194.0
+step = 5.0
+
+[node name="VScrollBar" type="VScrollBar" parent="." unique_id=1999037050]
+offset_left = 12.0
+offset_top = 292.0
+offset_right = 28.0
+offset_bottom = 353.0
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=392870206]
+position = Vector2(1064, 566)
+rotation = -0.35463923
+texture = ExtResource("26_vdxg2")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1226684179]
+position = Vector2(545, 563)
+texture = ExtResource("12_rol5h")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1690872536]
+position = Vector2(89.99994, 176.99997)
+rotation = 1.3831279
+texture = ExtResource("12_rol5h")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=376585145]
+position = Vector2(988, 105.00003)
+rotation = -2.4500287
+texture = ExtResource("12_rol5h")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1341325125]
+position = Vector2(884, 563)
+texture = ExtResource("27_jfsao")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=329439076]
+position = Vector2(340, 566)
+texture = ExtResource("27_jfsao")
+
+[connection signal="body_entered" from="player/ball bounce" to="player" method="_on_ball_bounce_body_entered"]
+[connection signal="body_entered" from="enmey/ball bounce" to="enmey" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="damage zone" to="." method="_on_lose_area_entered"]
+[connection signal="body_entered" from="scoring zone" to="." method="_on_score_body_entered"]
+[connection signal="pressed" from="mobile down" to="player" method="_on_down_pressed"]
+[connection signal="pressed" from="mobile up" to="player" method="_on_up_pressed"]
+[connection signal="timeout" from="enmey spawn/Timer" to="enmey spawn" method="_on_timer_timeout"]
+[connection signal="timeout" from="enmey spawn/Timer2" to="enmey spawn" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="enmey spawn/Timer3" to="enmey spawn" method="_on_timer_3_timeout"]
+[connection signal="timeout" from="enmey spawn/Timer4" to="enmey spawn" method="_on_timer_4_timeout"]
+[connection signal="timeout" from="enmey spawn/waves" to="enmey spawn" method="_on_waves_timeout"]
+[connection signal="finished" from="background music" to="." method="_on_background_music_finished"]
+[connection signal="pressed" from="pause_menu/back button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="pause_menu/exit" to="pause_menu" method="_on_exit_pressed"]
+[connection signal="pressed" from="pause" to="." method="_on_pause_pressed"]

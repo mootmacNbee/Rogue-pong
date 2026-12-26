@@ -1,0 +1,231 @@
+[gd_scene format=3 uid="uid://bkb0reae1i8ca"]
+
+[ext_resource type="Script" uid="uid://d1dl5hdy8r01k" path="res://water_dude.gd" id="1_105ei"]
+[ext_resource type="Script" uid="uid://h8j7jo0g3bd2" path="res://hand_2.gd" id="2_fob25"]
+[ext_resource type="Shader" uid="uid://2r62jul5lbia" path="res://enmeys.tres" id="3_if1re"]
+[ext_resource type="AudioStream" uid="uid://bvu12erh7jqu4" path="res://gained xp.wav" id="4_st2xd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_80471"]
+resource_local_to_scene = true
+shader = ExtResource("3_if1re")
+shader_parameter/enabledr = true
+shader_parameter/tint = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1uyrx"]
+size = Vector2(24.999409, 88.067955)
+
+[sub_resource type="Curve" id="Curve_80471"]
+_data = [Vector2(0, 0.103954196), 0.0, 0.0, 0, 0, Vector2(0.50161433, 0.8001796), 0.0, 0.0, 0, 0, Vector2(0.9773743, 0.18277216), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Animation" id="Animation_45cof"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_bjqyy"]
+resource_name = "hit"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.46),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_di747"]
+_data = {
+&"RESET": SubResource("Animation_45cof"),
+&"hit": SubResource("Animation_bjqyy")
+}
+
+[sub_resource type="Animation" id="Animation_di747"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hand2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-34.844, 46.589)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hand:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-30.939, 24.207)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("hand2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.019233912]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("hand:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.06384951]
+}
+
+[sub_resource type="Animation" id="Animation_pgahj"]
+resource_name = "walk"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hand2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09, 0.17, 0.23333333, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.019233912, 0.20030865, -0.21153337, -0.0068468302, 0.264194]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333333, 0.07, 0.17, 0.22, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.06384951, 0.07750946, -0.2347121, 0.009929419, 0.19583]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1qmcw"]
+_data = {
+&"RESET": SubResource("Animation_di747"),
+&"walk": SubResource("Animation_pgahj")
+}
+
+[node name="enmeys" type="StaticBody2D" unique_id=2115195648]
+position = Vector2(1152, 299)
+scale = Vector2(0.32001, 0.440001)
+collision_mask = 2
+script = ExtResource("1_105ei")
+
+[node name="hand2" type="Node2D" parent="." unique_id=54815802]
+z_index = 5
+position = Vector2(-34.844, 46.589)
+rotation = -0.019233912
+script = ExtResource("2_fob25")
+
+[node name="ColorRect2" type="ColorRect" parent="hand2" unique_id=1292149967]
+material = SubResource("ShaderMaterial_80471")
+offset_left = -44.0007
+offset_top = -4.909
+offset_right = 3.99927
+offset_bottom = 2.091
+color = Color(0.6484426, 0.7648232, 1, 1)
+
+[node name="dg" type="Label" parent="." unique_id=461013214]
+offset_left = 6.24976
+offset_top = -54.5453
+offset_right = 46.2498
+offset_bottom = -9.54533
+scale = Vector2(1.20544, 1.04072)
+
+[node name="hand" type="Node2D" parent="." unique_id=1329175420]
+z_index = 4
+position = Vector2(-30.939, 24.207)
+rotation = -0.06384951
+
+[node name="ColorRect3" type="ColorRect" parent="hand" unique_id=1126852078]
+material = SubResource("ShaderMaterial_80471")
+offset_left = -30.8735
+offset_top = -4.09094
+offset_right = 5.12646
+offset_bottom = 2.90906
+color = Color(0.58380055, 0.7202619, 1, 1)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1739894299]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1770052027]
+position = Vector2(0, 33.238586)
+scale = Vector2(1.0000001, 1.0000004)
+shape = SubResource("RectangleShape2D_1uyrx")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=692613993]
+stream = ExtResource("4_st2xd")
+pitch_scale = 0.01
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1626373192]
+position = Vector2(0, 34.090836)
+emitting = false
+amount = 100
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_max = 135.98
+linear_accel_max = 100.0
+radial_accel_max = 100.0
+tangential_accel_max = 100.0
+damping_max = 100.0
+scale_amount_curve = SubResource("Curve_80471")
+color = Color(0.9094305, 0.00046549656, 0.00025576682, 1)
+hue_variation_min = 1.0
+hue_variation_max = 1.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1939015241]
+modulate = Color(1, 1, 1, 0.99200004)
+offset_left = -12.49961
+offset_top = -11.363613
+offset_right = 12.4994135
+offset_bottom = 77.27255
+color = Color(0, 0, 1, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1242319363]
+active = false
+libraries/ = SubResource("AnimationLibrary_di747")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1688951444]
+active = false
+libraries/ = SubResource("AnimationLibrary_1qmcw")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

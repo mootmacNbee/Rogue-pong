@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://cdkghcddbdhdk"]
+
+[ext_resource type="Script" uid="uid://dxafrutn3lael" path="res://enmeys_4.gd" id="1_8d50j"]
+[ext_resource type="AudioStream" uid="uid://bvu12erh7jqu4" path="res://gained xp.wav" id="2_8d50j"]
+[ext_resource type="Texture2D" uid="uid://bvge25dxlb3jr" path="res://InShot_20260421_163136461.png" id="3_8d50j"]
+[ext_resource type="AudioStream" uid="uid://5nspg2pe8n7t" path="res://Sound FX Starter Pack Vol. 1/Hollywood/Karate Punch.wav" id="4_yb5sk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yb5sk"]
+font_size = 100
+
+[sub_resource type="Curve" id="Curve_80471"]
+_data = [Vector2(0, 0.103954196), 0.0, 0.0, 0, 0, Vector2(0.50161433, 0.8001796), 0.0, 0.0, 0, 0, Vector2(0.9773743, 0.18277216), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Animation" id="Animation_8d50j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5350446]
+}
+
+[sub_resource type="Animation" id="Animation_yb5sk"]
+resource_name = "walk"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5350446, -1.4077368, -1.2886893, -1.1341137, -1.0407615, -1.226866, -1.5131644, -1.5131644, -1.7795177, -1.5318848]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cg2oh"]
+_data = {
+&"RESET": SubResource("Animation_8d50j"),
+&"walk": SubResource("Animation_yb5sk")
+}
+
+[node name="enmeys" type="StaticBody2D" unique_id=2115195648]
+position = Vector2(1102, 79)
+scale = Vector2(0.18932629, 0.278098)
+collision_mask = 2
+script = ExtResource("1_8d50j")
+
+[node name="dg" type="Label" parent="." unique_id=461013214]
+offset_left = 58.100838
+offset_top = -115.06736
+offset_right = 207.07886
+offset_bottom = 36.959724
+scale = Vector2(1.20544, 1.04072)
+label_settings = SubResource("LabelSettings_yb5sk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1739894299]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1081524853]
+position = Vector2(-10.56407, -4.196167e-05)
+rotation = -1.7039263
+scale = Vector2(1.1188325, 1.3554904)
+polygon = PackedVector2Array(100.16086, 74.36536, 122.32129, -76.25903, 56.602478, -95.17737, 14.083618, -52.98828, -21.275574, 37.410156, -63.1933, 59.964844, -109.89331, 47.644775, -92.07715, -6.565796, -39.88495, -46.261597, -35.622192, -67.21387, -54.968994, -72.20068, -132.05481, -1.8868408, -135.16962, 63.46338, -86.11963, 80.91235, -8.158936, 73.01953, 34.90622, -5.21521, 53.73346, -56.05542, 96.361755, -65.42236, 70.5123, 78.31409)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=692613993]
+stream = ExtResource("2_8d50j")
+pitch_scale = 0.01
+max_polyphony = 4
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1626373192]
+position = Vector2(0, 34.090836)
+emitting = false
+amount = 1000
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_max = 135.98
+linear_accel_max = 100.0
+radial_accel_max = 100.0
+tangential_accel_max = 100.0
+damping_max = 100.0
+scale_amount_curve = SubResource("Curve_80471")
+color = Color(0.9094305, 0.00046549656, 0.00025576682, 1)
+hue_variation_min = 1.0
+hue_variation_max = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=661525802]
+position = Vector2(-5.2818866, -10.787566)
+rotation = -1.5350446
+scale = Vector2(0.5232718, 0.41730726)
+texture = ExtResource("3_8d50j")
+flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=281397757]
+libraries/ = SubResource("AnimationLibrary_cg2oh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=204042773]
+stream = ExtResource("4_yb5sk")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

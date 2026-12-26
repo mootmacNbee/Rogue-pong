@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dmkjbluffhe88"]
+
+[ext_resource type="Script" uid="uid://ctrepd6o62t2i" path="res://per_up.gd" id="1_n7eb8"]
+[ext_resource type="Texture2D" uid="uid://dnwiwa5h3wvw2" path="res://2d sprites/E7200BB6-E48F-4DB8-B631-C6A7F2615C53.JPG" id="2_6i0ue"]
+
+[sub_resource type="Gradient" id="Gradient_675hg"]
+offsets = PackedFloat32Array(0, 0.26807228, 0.47891566, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.18213373, 0.116773315, 0.0995302, 1, 0.8867724, 0.47543472, 0.4015444, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b56i2"]
+gradient = SubResource("Gradient_675hg")
+fill_from = Vector2(0.8630435, 1)
+
+[node name="per_up" type="Node2D" unique_id=1809234276]
+script = ExtResource("1_n7eb8")
+
+[node name="back" type="Sprite2D" parent="." unique_id=382193820]
+position = Vector2(578.5, 454)
+scale = Vector2(17.953125, 14.03125)
+texture = SubResource("GradientTexture2D_b56i2")
+
+[node name="Button" type="Button" parent="." unique_id=1830908503]
+offset_left = 530.0
+offset_top = 18.0
+offset_right = 614.0
+offset_bottom = 124.0
+text = "dmg"
+icon = ExtResource("2_6i0ue")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

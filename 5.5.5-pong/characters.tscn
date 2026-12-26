@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c86expqxpwsw8"]
+
+[ext_resource type="Script" uid="uid://bjvq4dewmcxab" path="res://characters.gd" id="1_qyqqv"]
+
+[node name="Characters" type="Node2D" unique_id=1538607985]
+script = ExtResource("1_qyqqv")
+
+[node name="Purchase" type="Button" parent="." unique_id=1096468814]
+offset_right = 16.0
+offset_bottom = 16.0
+text = "Purchase(5 points)"
+
+[node name="Back" type="Button" parent="." unique_id=613116977]
+offset_left = 8.0
+offset_top = 585.0
+offset_right = 98.0
+offset_bottom = 646.0
+text = "Back"
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

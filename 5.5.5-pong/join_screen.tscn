@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://8tu3l1j8qwbn"]
+
+[ext_resource type="Script" uid="uid://cgt0fx0wt48ot" path="res://join_screen.gd" id="1_4as7r"]
+[ext_resource type="AudioStream" uid="uid://dhgwdao5vx2t6" path="res://main 4.mp3" id="2_4as7r"]
+
+[node name="Join Screen" type="Node2D" unique_id=1729258175]
+script = ExtResource("1_4as7r")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1474148776]
+stream = ExtResource("2_4as7r")
+autoplay = true
+
+[node name="label" type="Label" parent="." unique_id=1087166871]
+offset_left = 367.0
+offset_top = 64.0
+offset_right = 617.0
+offset_bottom = 109.0
+text = "Waiting for Host..."
+
+[node name="Exit" type="Button" parent="." unique_id=1727848821]
+offset_left = 448.0
+offset_top = 251.0
+offset_right = 521.0
+offset_bottom = 312.0
+text = "Exit"
+
+[node name="Enter code" type="Label" parent="." unique_id=12092140]
+offset_left = 386.0
+offset_top = 118.0
+offset_right = 426.0
+offset_bottom = 163.0
+text = "Enter Code:"
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=482827088]
+offset_left = 565.0
+offset_top = 114.0
+offset_right = 677.0
+offset_bottom = 173.0
+placeholder_text = "####"
+
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

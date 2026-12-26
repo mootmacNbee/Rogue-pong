@@ -1,0 +1,231 @@
+[gd_scene format=3 uid="uid://bq8ddbct432xb"]
+
+[ext_resource type="Script" uid="uid://8cg4lmgae5c1" path="res://p_upgrades.gd" id="1_4dc2w"]
+[ext_resource type="Texture2D" uid="uid://b1gd2mlqcevm3" path="res://1777917324441.png" id="2_jh857"]
+[ext_resource type="Texture2D" uid="uid://dl4uew60ttc8q" path="res://ball.png" id="3_a7tsb"]
+[ext_resource type="Texture2D" uid="uid://dnwiwa5h3wvw2" path="res://2d sprites/E7200BB6-E48F-4DB8-B631-C6A7F2615C53.JPG" id="4_a7tsb"]
+[ext_resource type="Texture2D" uid="uid://dkj5ntxmhp0l6" path="res://IMG_4599.jpeg" id="5_17mig"]
+[ext_resource type="AudioStream" uid="uid://d3esnxrnt7d8v" path="res://Sound FX Starter Pack Vol. 1/UI & Menus/Equip.wav" id="6_17mig"]
+[ext_resource type="AudioStream" uid="uid://csys4khxnsq0h" path="res://Sound FX Starter Pack Vol. 1/UI & Menus/Error.wav" id="7_hoe0x"]
+[ext_resource type="AudioStream" uid="uid://8gvyh0yncsw1" path="res://Sound FX Starter Pack Vol. 1/UI & Menus/Quit Out.wav" id="8_c45xe"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_17mig"]
+load_path = "res://.godot/imported/10209168-470B-4EF9-BF37-2840B9F113B1.JPG-95858adf05c2ca32086cad6baab8241f.ctex"
+
+[node name="p_upgrades" type="Node2D" unique_id=1354077885]
+script = ExtResource("1_4dc2w")
+
+[node name="back" type="Sprite2D" parent="." unique_id=1932286200]
+position = Vector2(547, 271.5)
+scale = Vector2(67.42483, 45.01678)
+texture = ExtResource("2_jh857")
+
+[node name="level" type="Sprite2D" parent="." unique_id=91085572]
+position = Vector2(641, 134)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="ball speed" type="Button" parent="." unique_id=754490197]
+offset_left = 776.0
+offset_top = 17.0
+offset_right = 953.0
+offset_bottom = 128.0
+tooltip_text = "adds permant speed to the ball"
+text = "ball SPEED"
+expand_icon = true
+
+[node name="level3" type="Sprite2D" parent="." unique_id=655463826]
+position = Vector2(698, 134)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level4" type="Sprite2D" parent="." unique_id=1523202246]
+position = Vector2(720, 134)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level5" type="Sprite2D" parent="." unique_id=1494764453]
+position = Vector2(742, 134)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level6" type="Sprite2D" parent="." unique_id=636272691]
+position = Vector2(812.6608, 133.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level7" type="Sprite2D" parent="." unique_id=1841971809]
+position = Vector2(841.6608, 133.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level2" type="Sprite2D" parent="." unique_id=1431186873]
+position = Vector2(670, 134)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level9" type="Sprite2D" parent="." unique_id=458959924]
+position = Vector2(891.6608, 133.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level10" type="Sprite2D" parent="." unique_id=805025394]
+position = Vector2(914.6608, 133.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level8" type="Sprite2D" parent="." unique_id=1706585993]
+position = Vector2(869.6608, 133.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="dg button" type="Button" parent="." unique_id=1491309582]
+offset_left = 627.0
+offset_top = 11.0
+offset_right = 769.0
+offset_bottom = 120.0
+tooltip_text = "add permant damage to the ball"
+text = "DNG + 1"
+icon = ExtResource("4_a7tsb")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="curse" type="Button" parent="." unique_id=1732971296]
+offset_left = 620.0
+offset_top = 193.0
+offset_right = 762.0
+offset_bottom = 302.0
+tooltip_text = "add permant damage to the ball"
+text = "curse +"
+icon = ExtResource("5_17mig")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="back2" type="Button" parent="." unique_id=1312480334]
+offset_left = 16.0
+offset_top = 558.0
+offset_right = 141.0
+offset_bottom = 636.0
+text = "back"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=866663586]
+position = Vector2(563, 336)
+offset = Vector2(3, 6)
+zoom = Vector2(1.47, 1.247)
+
+[node name="score multiplyer" type="Button" parent="." unique_id=2076124882]
+offset_left = 977.0
+offset_top = 12.0
+offset_right = 1102.0
+offset_bottom = 123.0
+tooltip_text = "score * amount"
+text = "score *"
+icon = SubResource("CompressedTexture2D_17mig")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="hp +" type="Button" parent="." unique_id=1635660531]
+offset_left = 976.0
+offset_top = 193.0
+offset_right = 1101.0
+offset_bottom = 304.0
+tooltip_text = "score * amount"
+text = "hp +"
+icon = SubResource("CompressedTexture2D_17mig")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="level25" type="Sprite2D" parent="." unique_id=1492256516]
+position = Vector2(745.6609, 322.73373)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level24" type="Sprite2D" parent="." unique_id=690195323]
+position = Vector2(722.6609, 322.73373)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level23" type="Sprite2D" parent="." unique_id=1627162264]
+position = Vector2(700.6609, 322.73373)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level11" type="Sprite2D" parent="." unique_id=550746059]
+position = Vector2(985.6608, 135.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level22" type="Sprite2D" parent="." unique_id=1073139082]
+position = Vector2(672.6608, 322.73373)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level12" type="Sprite2D" parent="." unique_id=1890868761]
+position = Vector2(1014.6608, 135.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level18" type="Sprite2D" parent="." unique_id=795323321]
+position = Vector2(1042.6609, 322.73376)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level13" type="Sprite2D" parent="." unique_id=746980771]
+position = Vector2(1042.6609, 135.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level21" type="Sprite2D" parent="." unique_id=146725773]
+position = Vector2(643.6608, 322.73373)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level14" type="Sprite2D" parent="." unique_id=1476522583]
+position = Vector2(1064.6609, 135.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level20" type="Sprite2D" parent="." unique_id=202697056]
+position = Vector2(1087.6609, 322.73376)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level15" type="Sprite2D" parent="." unique_id=1189520908]
+position = Vector2(1087.6609, 135.73375)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level16" type="Sprite2D" parent="." unique_id=570027177]
+position = Vector2(985.6608, 322.73376)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level19" type="Sprite2D" parent="." unique_id=1628690261]
+position = Vector2(1064.6609, 322.73376)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="level17" type="Sprite2D" parent="." unique_id=1576393922]
+position = Vector2(1014.6608, 322.73376)
+scale = Vector2(0.45760283, 0.46671832)
+texture = ExtResource("3_a7tsb")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=384064023]
+stream = ExtResource("6_17mig")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=176301680]
+stream = ExtResource("7_hoe0x")
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=897048964]
+stream = ExtResource("8_c45xe")
+
+[connection signal="pressed" from="ball speed" to="." method="_on_ball_speed_pressed"]
+[connection signal="pressed" from="dg button" to="." method="_on_dg_button_pressed"]
+[connection signal="pressed" from="curse" to="." method="_on_curse_pressed"]
+[connection signal="pressed" from="back2" to="." method="_on_back_2_pressed"]
+[connection signal="pressed" from="score multiplyer" to="." method="_on_score_multiplyer_pressed"]
+[connection signal="pressed" from="hp +" to="." method="_on_hp__pressed"]

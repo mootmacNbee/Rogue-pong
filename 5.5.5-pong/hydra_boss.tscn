@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://b5kurlokm25t5"]
+
+[ext_resource type="Script" uid="uid://djb0tl083fb2e" path="res://hydra_boss.gd" id="1_ga4pj"]
+[ext_resource type="Texture2D" uid="uid://dvx1unlm0l23a" path="res://hydra.png" id="1_w5huk"]
+[ext_resource type="Texture2D" uid="uid://la7dkslxrvo7" path="res://fireball.png" id="2_bcvn0"]
+[ext_resource type="Texture2D" uid="uid://b2v2w68wxmgig" path="res://normal.png" id="3_ga4pj"]
+[ext_resource type="Texture2D" uid="uid://dl4uew60ttc8q" path="res://ball.png" id="4_i2ksl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pobyk"]
+radius = 108.24047
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_545vg"]
+radius = 97.082436
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uid66"]
+radius = 80.65358
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pobyk"]
+radius = 13.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_545vg"]
+radius = 13.0
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dg0co"]
+radius = 15.0
+
+[node name="Hydra Boss" type="Node2D" unique_id=719227726]
+script = ExtResource("1_ga4pj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1409661880]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1490812211]
+
+[node name="green eyed head" type="CollisionShape2D" parent="Area2D" unique_id=1677037347]
+position = Vector2(281, 104)
+shape = SubResource("CircleShape2D_pobyk")
+
+[node name="blue eyed head" type="CollisionShape2D" parent="Area2D" unique_id=246261122]
+position = Vector2(191, 270)
+shape = SubResource("CircleShape2D_545vg")
+
+[node name="Red eyed head" type="CollisionShape2D" parent="Area2D" unique_id=1879067192]
+position = Vector2(158, 418)
+shape = SubResource("CircleShape2D_uid66")
+
+[node name="red ball" type="CollisionShape2D" parent="Area2D" unique_id=1895559527]
+visible = false
+position = Vector2(52, 440)
+shape = SubResource("CapsuleShape2D_pobyk")
+
+[node name="blue ball" type="CollisionShape2D" parent="Area2D" unique_id=1497860862]
+visible = false
+position = Vector2(55, 270)
+shape = SubResource("CapsuleShape2D_545vg")
+
+[node name="white ball" type="CollisionShape2D" parent="Area2D" unique_id=684562971]
+visible = false
+position = Vector2(143, 133)
+shape = SubResource("CapsuleShape2D_dg0co")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2102578071]
+position = Vector2(450, 332.00003)
+scale = Vector2(3.0039065, 2.5664063)
+texture = ExtResource("1_w5huk")
+
+[node name="red ball" type="Sprite2D" parent="." unique_id=989806672]
+visible = false
+position = Vector2(52.5, 439)
+scale = Vector2(1.6874994, 1.625)
+texture = ExtResource("2_bcvn0")
+
+[node name="blue ball" type="Sprite2D" parent="." unique_id=1169144546]
+visible = false
+position = Vector2(54.5, 269.5)
+scale = Vector2(1.3125, 1.4375)
+texture = ExtResource("3_ga4pj")
+
+[node name="white ball" type="Sprite2D" parent="." unique_id=1432474786]
+visible = false
+position = Vector2(142.5, 132.5)
+scale = Vector2(1.4375001, 1.4375)
+texture = ExtResource("4_i2ksl")

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://i1bsp1yb16xn"]
+
+[ext_resource type="Script" uid="uid://ds63gqlycv0u" path="res://enmey.gd" id="1_ae27s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ub03x"]
+size = Vector2(29, 114)
+
+[sub_resource type="Animation" id="Animation_hhhcc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enmeys:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qftyt"]
+resource_name = "hit"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enmeys:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.22),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ite52"]
+_data = {
+&"RESET": SubResource("Animation_hhhcc"),
+&"hit": SubResource("Animation_qftyt")
+}
+
+[node name="enmey" type="Node2D" unique_id=1704351853]
+script = ExtResource("1_ae27s")
+
+[node name="enmeys" type="ColorRect" parent="." unique_id=766333366]
+offset_left = 56.0
+offset_top = 30.0
+offset_right = 83.0
+offset_bottom = 142.0
+color = Color(1, 0, 0, 1)
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1609870887]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1487490340]
+position = Vector2(69.5, 85)
+shape = SubResource("RectangleShape2D_ub03x")
+
+[node name="hit" type="AnimationPlayer" parent="." unique_id=1823107854]
+libraries/ = SubResource("AnimationLibrary_ite52")
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

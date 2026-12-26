@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dl1m6evwlk1ma"]
+
+[ext_resource type="Texture2D" uid="uid://b1gd2mlqcevm3" path="res://1777917324441.png" id="1_g3bd0"]
+[ext_resource type="Script" uid="uid://c4ftsgb4lotqw" path="res://level_menu.gd" id="1_krrsl"]
+[ext_resource type="Texture2D" uid="uid://bfefhwo4hw6be" path="res://pixil-frame-0-18.png" id="2_krrsl"]
+[ext_resource type="Texture2D" uid="uid://blw67gtanypd3" path="res://pixil-frame-0-19.png" id="3_lnidy"]
+
+[node name="level menu" type="Node2D" unique_id=642868639]
+script = ExtResource("1_krrsl")
+
+[node name="background" type="Sprite2D" parent="." unique_id=816812848]
+position = Vector2(658, 507)
+scale = Vector2(45.8125, 26.093752)
+texture = ExtResource("1_g3bd0")
+
+[node name="Button" type="Button" parent="." unique_id=733938080]
+offset_left = 471.0
+offset_top = 45.0
+offset_right = 819.0
+offset_bottom = 106.0
+text = "Level 1
+Earth"
+
+[node name="Button2" type="Button" parent="." unique_id=720922176]
+offset_left = 455.0
+offset_top = 156.0
+offset_right = 749.0
+offset_bottom = 262.0
+text = "Level 2
+Underground"
+
+[node name="Button3" type="Button" parent="." unique_id=893439439]
+offset_left = 431.0
+offset_top = 268.0
+offset_right = 703.0
+offset_bottom = 374.0
+disabled = true
+text = "Level 3
+Underwater"
+
+[node name="Button4" type="Button" parent="." unique_id=2133651858]
+offset_left = 405.0
+offset_top = 381.0
+offset_right = 666.0
+offset_bottom = 487.0
+disabled = true
+text = "Level 4
+Space"
+
+[node name="Button5" type="Button" parent="." unique_id=408568547]
+offset_left = 382.0
+offset_top = 491.0
+offset_right = 615.0
+offset_bottom = 597.0
+disabled = true
+text = "Level 6
+Sun"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=776200009]
+position = Vector2(1559.0001, 283)
+scale = Vector2(7.015625, 8.171875)
+texture = ExtResource("2_krrsl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=704569239]
+position = Vector2(-3.278414, 54.45507)
+texture = ExtResource("3_lnidy")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bunsy430ti2jk"]
+
+[ext_resource type="Script" uid="uid://cea0bpdwsi1g3" path="res://pause_menu(real).gd" id="1_hdmo1"]
+
+[node name="Pause Menu" type="Node2D" unique_id=569593536]
+script = ExtResource("1_hdmo1")
+
+[node name="Continue" type="Button" parent="." unique_id=1577098759]
+offset_left = 440.0
+offset_top = 152.0
+offset_right = 597.0
+offset_bottom = 213.0
+text = "Continue"
+
+[node name="Restart" type="Button" parent="." unique_id=1932065433]
+offset_left = 454.0
+offset_top = 216.0
+offset_right = 582.0
+offset_bottom = 277.0
+text = "Restart"
+
+[node name="Menu" type="Button" parent="." unique_id=1856636466]
+offset_left = 463.0
+offset_top = 280.0
+offset_right = 568.0
+offset_bottom = 341.0
+text = "Menu"
+
+[connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]

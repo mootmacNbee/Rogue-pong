@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://co86wftapdaqk"]
+
+[ext_resource type="Texture2D" uid="uid://byhqmbckqw1jg" path="res://2d sprites/81975.jpg" id="1_74bdg"]
+[ext_resource type="Script" uid="uid://coddvl86ej2ep" path="res://swingarea.gd" id="3_dwvek"]
+[ext_resource type="PackedScene" uid="uid://xruhk8wnv4uq" path="res://enmeys.tscn" id="3_r76a6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b56i2"]
+size = Vector2(352.59857, 193)
+
+[sub_resource type="Animation" id="Animation_r76a6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("81975:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-252.99998, 1.9073486e-06)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("81975:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_dwvek"]
+resource_name = "swing"
+length = 1.3333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("81975:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-252.99998, 1.9073486e-06)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("81975:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.44, 0.65, 0.8333333, 1, 1.19),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.2268928, -1.6667894, -2.0594885, 0.0, 0.3926991, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rx5id"]
+_data = {
+&"RESET": SubResource("Animation_r76a6"),
+&"swing": SubResource("Animation_dwvek")
+}
+
+[node name="sword" type="Node2D" unique_id=922842592]
+
+[node name="81975" type="Sprite2D" parent="." unique_id=1585830757]
+position = Vector2(-252.99998, 1.9073486e-06)
+scale = Vector2(0.32772166, 0.23801917)
+texture = ExtResource("1_74bdg")
+offset = Vector2(387.524, 18.905945)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=595708577]
+position = Vector2(75, -2)
+emitting = false
+amount = 19
+lifetime = 1.23
+speed_scale = 4.2
+gravity = Vector2(0, -98)
+tangential_accel_min = -100.0
+scale_amount_min = 0.0
+scale_amount_max = 13.19
+color = Color(0.07857763, 0.57253325, 0, 1)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1803139307]
+position = Vector2(123, -4)
+emitting = false
+amount = 19
+lifetime = 1.23
+speed_scale = 3.9
+gravity = Vector2(0, -98)
+tangential_accel_min = -100.0
+scale_amount_min = 0.0
+scale_amount_max = 13.19
+color = Color(0.07857763, 0.57253325, 0, 1)
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="enmeys2" parent="." unique_id=2115195648 instance=ExtResource("3_r76a6")]
+position = Vector2(170, 28.000004)
+
+[node name="area" type="Area2D" parent="." unique_id=1090715999]
+script = ExtResource("3_dwvek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area" unique_id=825294659]
+position = Vector2(-97, 9.5)
+shape = SubResource("RectangleShape2D_b56i2")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1694870878]
+
+[node name="enmeys" parent="." unique_id=1379522861 instance=ExtResource("3_r76a6")]
+position = Vector2(163.99998, -41)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=722237473]
+libraries/ = SubResource("AnimationLibrary_rx5id")
+
+[connection signal="body_entered" from="area" to="area" method="_on_body_entered"]

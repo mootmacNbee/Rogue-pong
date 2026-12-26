@@ -1,0 +1,415 @@
+[gd_scene format=3 uid="uid://bdthm6j4v0cio"]
+
+[ext_resource type="Script" uid="uid://nt08knrdnffy" path="res://code/menu.gd" id="1_7t6sk"]
+[ext_resource type="Script" uid="uid://be4xnidr61p25" path="res://scence/levels/label.gd" id="2_wq4ua"]
+[ext_resource type="Texture2D" uid="uid://b1gd2mlqcevm3" path="res://1777917324441.png" id="3_berrj"]
+[ext_resource type="Texture2D" uid="uid://ci1u6h8kf3b5i" path="res://InShot_20260421_164347130.png" id="5_pc8eq"]
+[ext_resource type="AudioStream" uid="uid://bd8sxpxl26mrj" path="res://scence/levels/main2.mp3" id="6_5fo00"]
+[ext_resource type="Texture2D" uid="uid://cktc3s58patxe" path="res://InShot_20260421_174055168.png" id="6_nbqf2"]
+[ext_resource type="Texture2D" uid="uid://bakwn6fw214xk" path="res://code/model.png" id="6_rn8do"]
+[ext_resource type="Texture2D" uid="uid://djsylshxvkuhg" path="res://InShot_20260421_173921761.png" id="7_8oywo"]
+[ext_resource type="FontFile" uid="uid://bxktkccsostle" path="res://AmericanTypewriter.ttc" id="7_c5ebd"]
+[ext_resource type="AudioStream" uid="uid://f5jakrw2o11g" path="res://main3.mp3" id="7_tbnlc"]
+[ext_resource type="AudioStream" uid="uid://dhgwdao5vx2t6" path="res://main 4.mp3" id="8_od5yb"]
+[ext_resource type="AudioStream" uid="uid://fqpnwdhpqu67" path="res://main 5.mp3" id="9_tbnlc"]
+[ext_resource type="AudioStream" uid="uid://dd0d0vq01jw3k" path="res://yet another song.mp3" id="13_berrj"]
+[ext_resource type="AudioStream" uid="uid://cy18yqhs2svlh" path="res://Sound FX Starter Pack Vol. 1/Magic/christmas.mp3" id="14_3w3j7"]
+[ext_resource type="AudioStream" uid="uid://c28qshr2qfih5" path="res://Sound FX Starter Pack Vol. 1/UI & Menus/Hover Over.wav" id="14_berrj"]
+[ext_resource type="AudioStream" uid="uid://bg8lsv44jtmxp" path="res://Sound FX Starter Pack Vol. 1/UI & Menus/Select.wav" id="15_pc8eq"]
+[ext_resource type="AudioStream" uid="uid://cfpc4uuxm4thu" path="res://scence/levels/c2.mp3" id="15_s36ip"]
+[ext_resource type="Texture2D" uid="uid://dlmobnvkmqkbe" path="res://pixil-frame-0-35.png" id="16_nbqf2"]
+[ext_resource type="FontFile" uid="uid://dayna4cwuxlxx" path="res://Comic Sans MS Bold.ttf" id="16_sbk1k"]
+[ext_resource type="Script" uid="uid://cmde3b5suh75t" path="res://scence/levels/music.gd" id="17_8oywo"]
+[ext_resource type="Script" uid="uid://doc7d4b41qmwk" path="res://scence/levels/vol.gd" id="18_gfej4"]
+[ext_resource type="Script" uid="uid://1ixrhibfc3ts" path="res://scence/levels/snow!!!.gd" id="20_ae1nv"]
+[ext_resource type="Texture2D" uid="uid://dcqutoj2nrqbj" path="res://Sound FX Starter Pack Vol. 1/Magic/pixil-frame-0-44.png" id="23_3w3j7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wq4ua"]
+font = ExtResource("7_c5ebd")
+font_size = 100
+font_color = Color(1, 1, 0, 1)
+outline_size = 40
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 816
+
+[sub_resource type="LabelSettings" id="LabelSettings_rn8do"]
+font = ExtResource("7_c5ebd")
+font_size = 100
+outline_size = 40
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 816
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cv1p7"]
+streams_count = 6
+stream_0/stream = ExtResource("6_5fo00")
+stream_1/stream = ExtResource("7_tbnlc")
+stream_2/stream = ExtResource("8_od5yb")
+stream_3/stream = ExtResource("9_tbnlc")
+stream_4/stream = ExtResource("13_berrj")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_t2js0"]
+streams_count = 2
+stream_0/stream = ExtResource("14_3w3j7")
+stream_1/stream = ExtResource("15_s36ip")
+
+[sub_resource type="Animation" id="Animation_berrj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pc8eq"]
+resource_name = "intro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6333333, 0.83, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.86700004), Color(1, 1, 1, 0.64500004), Color(1, 1, 1, 0.47000003), Color(1, 1, 1, 0.20500001), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nbqf2"]
+resource_name = "outro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nbqf2"]
+_data = {
+&"RESET": SubResource("Animation_berrj"),
+&"intro": SubResource("Animation_pc8eq"),
+&"outro": SubResource("Animation_nbqf2")
+}
+
+[sub_resource type="Theme" id="Theme_sbk1k"]
+default_font = ExtResource("16_sbk1k")
+
+[sub_resource type="Theme" id="Theme_gfej4"]
+default_font = ExtResource("16_sbk1k")
+
+[sub_resource type="Curve2D" id="Curve2D_cxcnd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1592.0399, -816.91547, 0, 0, 0, 0, 1301.4926, -827.8607)
+}
+point_count = 2
+
+[node name="menu" type="Node2D" unique_id=1065732959]
+editor_description = "this is were you will start"
+scale = Vector2(1.005, 1.005)
+script = ExtResource("1_7t6sk")
+
+[node name="ui" type="Control" parent="." unique_id=1739763266]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1147.0
+offset_bottom = 642.0
+
+[node name="background" type="Sprite2D" parent="ui" unique_id=1996373684]
+modulate = Color(0.5534161, 0.5534161, 0.55341595, 1)
+position = Vector2(700.9948, 513.43286)
+scale = Vector2(72.09266, 42.008705)
+texture = ExtResource("3_berrj")
+
+[node name="red enmey" type="ColorRect" parent="ui" unique_id=1294430992]
+layout_mode = 0
+offset_left = 1193.0349
+offset_top = 45.771072
+offset_right = 1220.0349
+offset_bottom = 156.77109
+rotation = -0.649712
+color = Color(1, 0, 0, 1)
+
+[node name="intro" type="ColorRect" parent="ui" unique_id=608792903]
+editor_description = "this has an animation player called intro player hidden so you can see"
+layout_mode = 0
+offset_left = -1631.8406
+offset_top = -815.9204
+offset_right = 3017.9104
+offset_bottom = 1859.7012
+color = Color(0, 0, 0, 1)
+
+[node name="chomper" type="Sprite2D" parent="ui" unique_id=1702460645]
+modulate = Color(0.8066164, 0.8066164, 0.80661637, 1)
+position = Vector2(1188.4332, 172.97108)
+rotation = 0.45285314
+scale = Vector2(0.051228326, 0.051239796)
+skew = 0.5342876
+texture = ExtResource("5_pc8eq")
+
+[node name="horn dude" type="Sprite2D" parent="ui" unique_id=535349625]
+modulate = Color(0.8066164, 0.8066164, 0.80661637, 1)
+position = Vector2(1076.0964, 81.86626)
+rotation = -0.43280032
+scale = Vector2(0.08564404, 0.10194526)
+skew = -0.5302845
+texture = ExtResource("6_nbqf2")
+flip_h = true
+
+[node name="fire ball" type="Sprite2D" parent="ui" unique_id=710689463]
+position = Vector2(1141.6674, 121.22987)
+scale = Vector2(2.7202187, 2.2481236)
+texture = ExtResource("6_rn8do")
+
+[node name="pacdude" type="Sprite2D" parent="ui" unique_id=1066103653]
+modulate = Color(0.8066164, 0.8066164, 0.80661637, 1)
+position = Vector2(1263.0603, 202.82191)
+rotation = 2.860199
+scale = Vector2(0.057039686, 0.07070159)
+skew = -0.45117772
+texture = ExtResource("7_8oywo")
+
+[node name="player" type="ColorRect" parent="ui" unique_id=1298482896]
+layout_mode = 0
+offset_left = 1012.3842
+offset_top = 171.40895
+offset_right = 1054.8374
+offset_bottom = 301.21698
+rotation = -0.649712
+
+[node name="buttons" type="Control" parent="ui" unique_id=2027444634]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="new run" type="Button" parent="ui/buttons" unique_id=562761941]
+layout_mode = 0
+offset_left = -110.44777
+offset_top = -28.85572
+offset_right = 137.3134
+offset_bottom = 55.721382
+text = "new run"
+
+[node name="upgrade" type="Button" parent="ui/buttons" unique_id=995838261]
+layout_mode = 0
+offset_left = -27.860695
+offset_top = 149.94525
+offset_right = 144.13931
+offset_bottom = 210.94525
+text = "Upgrades"
+
+[node name="quit" type="Button" parent="ui/buttons" unique_id=438314655]
+layout_mode = 0
+offset_left = 247.7612
+offset_top = 380.09952
+offset_right = 330.7612
+offset_bottom = 441.09952
+text = "Quit"
+
+[node name="options" type="Button" parent="ui/buttons" unique_id=128161369]
+layout_mode = 0
+offset_left = 49.75122
+offset_top = 223.88065
+offset_right = 195.75122
+offset_bottom = 284.88065
+text = "Options"
+
+[node name="charecter" type="Button" parent="ui/buttons" unique_id=889934963]
+layout_mode = 0
+offset_left = -78.606964
+offset_top = 62.68657
+offset_right = 113.393036
+offset_bottom = 133.33334
+text = "Characters"
+
+[node name="tutorial" type="Button" parent="ui/buttons" unique_id=1532881782]
+editor_description = "dos not work yet"
+layout_mode = 0
+offset_left = 83.582085
+offset_top = 300.49753
+offset_right = 294.58212
+offset_bottom = 361.49753
+text = "tutorial "
+
+[node name="score number" type="Label" parent="ui" unique_id=123797308]
+layout_mode = 0
+offset_left = 450.74628
+offset_top = 7.9601994
+offset_right = 764.7462
+offset_bottom = 144.9602
+text = " 0"
+label_settings = SubResource("LabelSettings_wq4ua")
+script = ExtResource("2_wq4ua")
+
+[node name="score text" type="Label" parent="ui" unique_id=1608458073]
+layout_mode = 0
+offset_left = 156.21892
+offset_top = -1.9900436
+offset_right = 534.21893
+offset_bottom = 135.01001
+text = "score{"
+label_settings = SubResource("LabelSettings_rn8do")
+
+[node name="random music player" type="AudioStreamPlayer2D" parent="." unique_id=255883150]
+stream = SubResource("AudioStreamRandomizer_cv1p7")
+autoplay = true
+max_polyphony = 5
+
+[node name="random music player2" type="AudioStreamPlayer2D" parent="." unique_id=358615996]
+stream = SubResource("AudioStreamRandomizer_t2js0")
+autoplay = true
+max_polyphony = 5
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=493892420]
+position = Vector2(574.12933, 327.3632)
+zoom = Vector2(0.66, 0.66)
+editor_draw_limits = true
+
+[node name="intro player" type="AnimationPlayer" parent="." unique_id=806583651]
+root_node = NodePath("../ui/intro")
+libraries/ = SubResource("AnimationLibrary_nbqf2")
+
+[node name="save game(not working)" type="Button" parent="." unique_id=179525442]
+offset_left = 2.9850745
+offset_top = 876.61694
+offset_right = 182.98508
+offset_bottom = 945.2737
+text = "save game"
+
+[node name="load game(not working)" type="Button" parent="." unique_id=995839646]
+offset_left = 200.0
+offset_top = 877.61194
+offset_right = 380.00003
+offset_bottom = 946.2687
+text = "load game"
+
+[node name="PvP" type="Button" parent="." unique_id=513897279]
+offset_left = 657.7114
+offset_top = 61.69154
+offset_right = 825.7114
+offset_bottom = 122.69154
+text = "PvP Mode"
+
+[node name="Co-op" type="Button" parent="." unique_id=1417119053]
+offset_left = 655.7214
+offset_top = 126.368164
+offset_right = 857.7214
+offset_bottom = 187.36816
+text = "Co-op Mode"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1921741408]
+stream = ExtResource("14_berrj")
+max_polyphony = 3
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=792653408]
+stream = ExtResource("15_pc8eq")
+max_polyphony = 3
+
+[node name="Button" type="Button" parent="." unique_id=787360771]
+offset_left = 1.9900513
+offset_top = 970.1493
+offset_right = 86.567154
+offset_bottom = 1048.7561
+theme = SubResource("Theme_sbk1k")
+icon = ExtResource("16_nbqf2")
+icon_alignment = 1
+script = ExtResource("17_8oywo")
+
+[node name="Label" type="Label" parent="Button" unique_id=1015629546]
+layout_mode = 0
+offset_left = 44.776115
+offset_top = 70.6467
+offset_right = 162.18904
+offset_bottom = 187.0646
+text = "next"
+
+[node name="HScrollBar" type="HScrollBar" parent="." unique_id=1473949584]
+offset_left = 149.25372
+offset_top = 980.0995
+offset_right = 940.29846
+offset_bottom = 1075.6218
+theme = SubResource("Theme_gfej4")
+min_value = -40.0
+max_value = 0.0
+script = ExtResource("18_gfej4")
+
+[node name="Label" type="Label" parent="HScrollBar" unique_id=52938307]
+layout_mode = 0
+offset_left = 273.63184
+offset_top = 26.86567
+offset_right = 407.63184
+offset_bottom = 126.36817
+text = "VOLUME"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=149512505]
+position = Vector2(-102.487564, -14.925373)
+emitting = false
+amount = 100
+lifetime = 0.36
+randomness = 1.0
+orbit_velocity_max = 2.2
+scale_amount_max = 10.9
+color = Color(1, 0.38431373, 0, 1)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=1948432418]
+position = Vector2(91.5423, -9.950249)
+emitting = false
+amount = 100
+lifetime = 0.36
+randomness = 1.0
+orbit_velocity_max = 2.2
+scale_amount_max = 10.9
+color = Color(1, 0.38431373, 0, 1)
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1484328839]
+scale = Vector2(0.99999994, 0.99999994)
+curve = SubResource("Curve2D_cxcnd")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=296639872]
+position = Vector2(-1592.0399, -816.91547)
+rotation = -0.0037826425
+script = ExtResource("20_ae1nv")
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="Path2D/PathFollow2D" unique_id=1784186986]
+position = Vector2(383.0384, 9.939209)
+rotation = 0.005166451
+scale = Vector2(1.0000001, 1.0000001)
+emitting = false
+amount = 115
+texture = ExtResource("23_3w3j7")
+lifetime = 3.05
+speed_scale = 0.4
+randomness = 1.0
+angular_velocity_max = 629.55
+linear_accel_max = 260.5
+radial_accel_max = 100.0
+tangential_accel_max = 100.0
+damping_max = 100.0
+
+[connection signal="mouse_entered" from="ui/buttons/new run" to="." method="_on_new_run_mouse_entered"]
+[connection signal="mouse_exited" from="ui/buttons/new run" to="." method="_on_new_run_mouse_exited"]
+[connection signal="pressed" from="ui/buttons/new run" to="." method="_on_new_run_pressed"]
+[connection signal="mouse_entered" from="ui/buttons/upgrade" to="." method="_on_upgrade_mouse_entered"]
+[connection signal="pressed" from="ui/buttons/upgrade" to="." method="_on_upgrade_pressed"]
+[connection signal="mouse_entered" from="ui/buttons/quit" to="." method="_on_quit_mouse_entered"]
+[connection signal="pressed" from="ui/buttons/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="ui/buttons/options" to="." method="_on_optins_pressed"]
+[connection signal="pressed" from="ui/buttons/charecter" to="." method="_on_charecter_pressed"]
+[connection signal="pressed" from="ui/buttons/tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="save game(not working)" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="load game(not working)" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="PvP" to="." method="_on_pv_p_pressed"]
+[connection signal="pressed" from="Co-op" to="." method="_on_coop_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

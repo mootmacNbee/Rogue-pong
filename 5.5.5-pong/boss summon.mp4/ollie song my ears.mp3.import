@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://caakwyslrghv4"
+path="res://.godot/imported/ollie song my ears.mp3-debc0e7fd87a44281c0bcf9ded2d60ef.mp3str"
+
+[deps]
+
+source_file="res://boss summon.mp4/ollie song my ears.mp3"
+dest_files=["res://.godot/imported/ollie song my ears.mp3-debc0e7fd87a44281c0bcf9ded2d60ef.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

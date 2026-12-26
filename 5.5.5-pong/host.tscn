@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://2cm8vap08ule"]
+
+[ext_resource type="Script" uid="uid://dfdg0oe1oly83" path="res://host.gd" id="1_c0r1x"]
+[ext_resource type="AudioStream" uid="uid://f5jakrw2o11g" path="res://main3.mp3" id="2_c0r1x"]
+[ext_resource type="Texture2D" uid="uid://b1gd2mlqcevm3" path="res://1777917324441.png" id="2_p3hcb"]
+[ext_resource type="FontFile" uid="uid://dayna4cwuxlxx" path="res://Comic Sans MS Bold.ttf" id="4_by7ma"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b56i2"]
+font = ExtResource("4_by7ma")
+font_size = 29
+
+[node name="Host" type="Node2D" unique_id=472771400]
+script = ExtResource("1_c0r1x")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1415569412]
+position = Vector2(593, 325.99997)
+scale = Vector2(20.906252, 12.000001)
+texture = ExtResource("2_p3hcb")
+
+[node name="Group Run" type="Button" parent="." unique_id=1268014166]
+offset_left = 390.0
+offset_top = 110.0
+offset_right = 572.0
+offset_bottom = 171.0
+text = "Group Run"
+
+[node name="Code" type="Label" parent="." unique_id=1576236268]
+offset_left = 462.0
+offset_top = 18.0
+offset_right = 502.0
+offset_bottom = 63.0
+text = "1234"
+
+[node name="Label" type="Label" parent="." unique_id=166490894]
+offset_left = 401.0
+offset_top = 185.0
+offset_right = 569.0
+offset_bottom = 230.0
+text = "2-4 players
+In Game"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1507271478]
+stream = ExtResource("2_c0r1x")
+autoplay = true
+
+[node name="Drop" type="Button" parent="." unique_id=1410543539]
+offset_left = 19.0
+offset_top = 577.0
+offset_right = 217.0
+offset_bottom = 638.0
+text = "Drop Group"
+
+[node name="Label2" type="Label" parent="." unique_id=572130470]
+offset_left = 388.0
+offset_top = 19.0
+offset_right = 533.0
+offset_bottom = 93.0
+text = "code{      }"
+label_settings = SubResource("LabelSettings_b56i2")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=579492402]
+position = Vector2(592, 336)
+zoom = Vector2(2.8, 2.8)
+
+[connection signal="pressed" from="Drop" to="." method="_on_drop_pressed"]

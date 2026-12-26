@@ -1,0 +1,297 @@
+[gd_scene format=3 uid="uid://cwvvtxre5od1x"]
+
+[ext_resource type="Script" uid="uid://do1rj8xiv81om" path="res://spike hair dude.gd" id="1_ni6gu"]
+[ext_resource type="AudioStream" uid="uid://bvu12erh7jqu4" path="res://gained xp.wav" id="2_sbvhb"]
+[ext_resource type="Texture2D" uid="uid://gckbi582v65l" path="res://InShot_20260421_182840283.png" id="3_sbvhb"]
+[ext_resource type="Texture2D" uid="uid://d3ogxux8mby8p" path="res://InShot_20260421_182744549.png" id="4_no21i"]
+
+[sub_resource type="Curve" id="Curve_80471"]
+_data = [Vector2(0, 0.103954196), 0.0, 0.0, 0, 0, Vector2(0.50161433, 0.8001796), 0.0, 0.0, 0, 0, Vector2(0.9773743, 0.18277216), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Animation" id="Animation_hen2p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D5:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-6.261566]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D4:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-6.261566]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D3:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.021619434]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.021619434]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D5:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-34.116585, 34.77986)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D4:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2.8675587, 32.50714)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite2D3:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.507148, 27.961697)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprite2D2:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-17.710464, 34.77986)]
+}
+
+[sub_resource type="Animation" id="Animation_sbvhb"]
+resource_name = "walk"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.39, 0.65, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-63.13, 39.804), Vector2(-47.647583, 23.153233), Vector2(-58.775085, 35.468277), Vector2(-73.132774, 41.96131), Vector2(-76.77646, 56.684)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D4:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.39, 0.65, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(49.99829, 20.454494), Vector2(65.48071, 3.8037262), Vector2(54.35321, 16.11877), Vector2(39.99552, 22.611803), Vector2(36.351837, 37.334488)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.39, 0.65, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15.624371, 27.27266), Vector2(31.106789, 10.621889), Vector2(19.979282, 22.936935), Vector2(5.6215916, 29.42997), Vector2(1.977906, 44.152657)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.39, 0.65, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-17.710464, 34.77986), Vector2(-2.2280455, 18.129091), Vector2(-13.355552, 30.444138), Vector2(-27.713242, 36.937172), Vector2(-31.356928, 51.65986)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.2, 0.39, 0.65, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.14195056, 0.4286846, 0.14231116, -0.08863373, -0.27252772]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D3:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.2, 0.39, 0.65, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.14195056, 0.4286846, 0.14231116, -0.08863373, -0.27252772]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite2D4:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.2, 0.39, 0.65, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-6.141235, -5.854501, -6.1408744, -6.3718195, -6.5557137]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprite2D5:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.2, 0.39, 0.65, 0.78, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-6.141235, -5.854501, -6.1408744, -6.3718195, -6.5557137]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kssml"]
+_data = {
+&"RESET": SubResource("Animation_hen2p"),
+&"walk": SubResource("Animation_sbvhb")
+}
+
+[node name="enmeys" type="StaticBody2D" unique_id=2115195648]
+position = Vector2(1102, 79)
+scale = Vector2(0.18932629, 0.278098)
+collision_mask = 2
+script = ExtResource("1_ni6gu")
+
+[node name="dg" type="Label" parent="." unique_id=461013214]
+offset_left = -47.536892
+offset_top = -86.30052
+offset_right = -7.53685
+offset_bottom = -41.30052
+scale = Vector2(1.20544, 1.04072)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1739894299]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1081524853]
+position = Vector2(0, 32.9545)
+scale = Vector2(2.298484, 2.9237146)
+polygon = PackedVector2Array(0, 18.60611, 31.47461, 15.062088, 34.335938, 4.430008, 40.058594, -6.202072, 25.751953, -16.834152, -8.583984, -18.606155, -34.33618, -16.834152, -40.058838, -4.4300537, -37.19751, 6.2020264, -34.33618, 18.60611, -25.752197, 22.150146)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=692613993]
+stream = ExtResource("2_sbvhb")
+pitch_scale = 0.01
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1626373192]
+position = Vector2(0, 34.090836)
+emitting = false
+amount = 100
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_max = 135.98
+linear_accel_max = 100.0
+radial_accel_max = 100.0
+tangential_accel_max = 100.0
+damping_max = 100.0
+scale_amount_curve = SubResource("Curve_80471")
+color = Color(0.9094305, 0.00046549656, 0.00025576682, 1)
+hue_variation_min = 1.0
+hue_variation_max = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1154485345]
+position = Vector2(-21.874245, 36.363556)
+scale = Vector2(0.24771413, 0.22031865)
+texture = ExtResource("3_sbvhb")
+flip_h = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=878375393]
+position = Vector2(-17.710464, 34.77986)
+rotation = 0.021619434
+scale = Vector2(0.25005156, 0.2203187)
+texture = ExtResource("4_no21i")
+flip_h = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1259319017]
+position = Vector2(6.507148, 27.961697)
+rotation = 0.021619434
+scale = Vector2(0.25005156, 0.2203187)
+texture = ExtResource("4_no21i")
+flip_h = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=738853207]
+position = Vector2(-2.8675587, 32.50714)
+rotation = -6.261566
+scale = Vector2(0.25005156, 0.22031862)
+texture = ExtResource("4_no21i")
+flip_h = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=853612539]
+position = Vector2(-34.116585, 34.77986)
+rotation = -6.261566
+scale = Vector2(0.25005156, 0.22031862)
+texture = ExtResource("4_no21i")
+flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1375354693]
+libraries/ = SubResource("AnimationLibrary_kssml")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

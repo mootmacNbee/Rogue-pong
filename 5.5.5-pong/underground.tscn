@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://1v128am3s68h"]
+
+[ext_resource type="Script" uid="uid://5n2w14ys3spn" path="res://underground.gd" id="1_6xgwd"]
+[ext_resource type="Texture2D" uid="uid://ipkfsfd8gjm5" path="res://pixil-frame-0-17.png" id="1_udmqc"]
+[ext_resource type="Script" uid="uid://ci4b2h8a0refx" path="res://player.gd" id="2_naa4x"]
+[ext_resource type="Script" uid="uid://ds63gqlycv0u" path="res://enmey.gd" id="3_naa4x"]
+[ext_resource type="Shader" uid="uid://ck0hkpisaj6gr" path="res://shaders/paddle.tres" id="4_pvodk"]
+[ext_resource type="Script" uid="uid://cm7kwadjxhyrw" path="res://ball.gd" id="5_6xgwd"]
+[ext_resource type="Script" uid="uid://bphhi5d3axwap" path="res://yellow.gd" id="6_xdn7w"]
+[ext_resource type="Script" uid="uid://17iweahvkpcc" path="res://balltype.gd" id="7_h7tmf"]
+[ext_resource type="AudioStream" uid="uid://dmn03pyivxhp3" path="res://hit 4.wav" id="8_us87v"]
+[ext_resource type="Script" uid="uid://cyvcx8of1fmji" path="res://ballt.gd" id="9_0boax"]
+
+[sub_resource type="GDScript" id="GDScript_i5tr3"]
+script/source = "extends ColorRect
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nkim3"]
+size = Vector2(37.373535, 234.09897)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b222s"]
+size = Vector2(57.25583, 274.55966)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pvodk"]
+render_priority = 0
+shader = ExtResource("4_pvodk")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6xgwd"]
+radius = 21.5412
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xdn7w"]
+render_priority = 0
+shader = ExtResource("4_pvodk")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h7tmf"]
+load_path = "res://.godot/imported/ball.png-9a4ca347acb7532f6ae347744a6b04f7.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_us87v"]
+radius = 23.297
+
+[sub_resource type="Curve" id="Curve_0boax"]
+_data = [Vector2(0.046519108, 0.07058036), 0.0, 0.0, 0, 0, Vector2(0.48706555, 0.8657339), 0.0, 0.0, 0, 0, Vector2(0.99441963, 0.056926966), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvodk"]
+size = Vector2(37.373535, 234.09897)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xgwd"]
+size = Vector2(57.25583, 274.55966)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xdn7w"]
+size = Vector2(1154.63, 344.68735)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7tmf"]
+size = Vector2(1154.63, 287.61523)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_us87v"]
+size = Vector2(105.02119, 4847)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0boax"]
+size = Vector2(996.45056, 4847)
+
+[node name="underground" type="Node2D" unique_id=1920306607]
+script = ExtResource("1_6xgwd")
+
+[node name="background" type="Node2D" parent="." unique_id=1154259988]
+
+[node name="Sprite2D" type="Sprite2D" parent="background" unique_id=256078693]
+z_index = -3
+position = Vector2(571, 326)
+scale = Vector2(11.559999, 6.5199995)
+texture = ExtResource("1_udmqc")
+
+[node name="player" type="StaticBody2D" parent="." unique_id=1819647886]
+editor_description = "this is the white player node"
+position = Vector2(33, 356.00003)
+scale = Vector2(0.282969, 0.410083)
+script = ExtResource("2_naa4x")
+
+[node name="charecterbody" type="ColorRect" parent="player" unique_id=927850948]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -103.0
+offset_right = 40.0
+offset_bottom = 133.0
+grow_vertical = 2
+script = SubResource("GDScript_i5tr3")
+metadata/_edit_use_anchors_ = true
+
+[node name="Collision" type="CollisionShape2D" parent="player" unique_id=816762111]
+position = Vector2(20.186768, 14.631165)
+scale = Vector2(1, 0.9999998)
+shape = SubResource("RectangleShape2D_nkim3")
+
+[node name="ball bounce" type="Area2D" parent="player" unique_id=1720105266]
+position = Vector2(-3.533956, -4.8770614)
+scale = Vector2(0.72120994, 0.85066164)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/ball bounce" unique_id=1792932402]
+position = Vector2(33.527954, 23.251404)
+scale = Vector2(1.0000005, 0.99999994)
+shape = SubResource("RectangleShape2D_b222s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=420336812]
+position = Vector2(563, 327)
+zoom = Vector2(3.37, 3.37)
+
+[node name="ball" type="CharacterBody2D" parent="." unique_id=1477058533]
+material = SubResource("ShaderMaterial_pvodk")
+position = Vector2(544, 300)
+scale = Vector2(0.4, 0.480002)
+script = ExtResource("5_6xgwd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball" unique_id=1656029854]
+position = Vector2(18.5001, 19.5)
+shape = SubResource("CircleShape2D_6xgwd")
+
+[node name="flame red" type="CPUParticles2D" parent="ball" unique_id=285727442]
+position = Vector2(15, 18.7499)
+scale = Vector2(3.75, 3.12499)
+emitting = false
+amount = 20
+lifetime = 1.12
+emission_shape = 1
+emission_sphere_radius = 1.5
+spread = 180.0
+gravity = Vector2(-100, 0)
+initial_velocity_max = 10.0
+linear_accel_max = 94.85
+radial_accel_max = 15.65
+angle_max = 720.0
+scale_amount_min = 6.2
+scale_amount_max = 6.2
+color = Color(0.978154, 0.458004, 0.0110112, 1)
+anim_speed_max = 97.65
+script = ExtResource("6_xdn7w")
+
+[node name="flame yellow" type="CPUParticles2D" parent="ball" unique_id=92326580]
+position = Vector2(15, 18.7499)
+scale = Vector2(3.75, 3.12499)
+emitting = false
+amount = 20
+lifetime = 1.12
+emission_shape = 1
+emission_sphere_radius = 1.5
+spread = 180.0
+gravity = Vector2(-100, 0)
+initial_velocity_max = 10.0
+linear_accel_max = 94.85
+radial_accel_max = 15.65
+angle_max = 720.0
+scale_amount_min = 6.2
+scale_amount_max = 6.2
+color = Color(1, 0.933333, 0, 1)
+anim_speed_max = 97.65
+script = ExtResource("6_xdn7w")
+
+[node name="ball sprite" type="Sprite2D" parent="ball" unique_id=1404485647]
+material = SubResource("ShaderMaterial_xdn7w")
+position = Vector2(20, 20.8333)
+scale = Vector2(3.75, 3.12499)
+texture = SubResource("CompressedTexture2D_h7tmf")
+script = ExtResource("7_h7tmf")
+
+[node name="hitsound" type="AudioStreamPlayer2D" parent="ball" unique_id=1850201529]
+stream = ExtResource("8_us87v")
+max_distance = 4096.0
+
+[node name="score" type="Area2D" parent="ball" unique_id=1780835982]
+position = Vector2(0, 6.2499743)
+rotation = -0.05977244
+scale = Vector2(0.9595816, 0.7968078)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball/score" unique_id=1166182396]
+position = Vector2(17.5, 18.9583)
+shape = SubResource("CircleShape2D_us87v")
+
+[node name="movment trail" type="CPUParticles2D" parent="ball" unique_id=1994934517]
+position = Vector2(-2.5, 16.66658)
+scale = Vector2(0.70742255, 0.85433614)
+emitting = false
+amount = 20
+lifetime = 1.5
+one_shot = true
+speed_scale = 5.0
+gravity = Vector2(-100, 0)
+initial_velocity_max = 139.59
+angular_velocity_max = 332.61
+linear_accel_max = 100.0
+radial_accel_min = -57.29
+radial_accel_max = -57.29
+scale_amount_min = 0.0
+scale_amount_max = 25.1
+scale_amount_curve = SubResource("Curve_0boax")
+hue_variation_max = 1.0
+anim_speed_max = 28.61
+script = ExtResource("9_0boax")
+
+[node name="enmey trail" type="CPUParticles2D" parent="ball" unique_id=1715204062]
+position = Vector2(37.5, 20.83323)
+scale = Vector2(0.70742255, 0.85433614)
+emitting = false
+amount = 20
+lifetime = 1.5
+one_shot = true
+speed_scale = 5.0
+gravity = Vector2(100, 0)
+initial_velocity_max = 139.59
+angular_velocity_max = 332.61
+linear_accel_max = 100.0
+radial_accel_min = -57.29
+radial_accel_max = -57.29
+scale_amount_min = 0.0
+scale_amount_max = 25.1
+scale_amount_curve = SubResource("Curve_0boax")
+color = Color(1, 0, 0, 1)
+hue_variation_max = 1.0
+anim_speed_max = 28.61
+script = ExtResource("9_0boax")
+
+[node name="enmey" type="StaticBody2D" parent="." unique_id=1806648907]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(1028, 340.00003)
+scale = Vector2(0.282969, 0.410083)
+script = ExtResource("3_naa4x")
+
+[node name="enmeybody" type="ColorRect" parent="enmey" unique_id=2105113532]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -103.0
+offset_right = 40.0
+offset_bottom = 133.0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enmey" unique_id=1028944744]
+position = Vector2(20, 15)
+scale = Vector2(1, 0.99999994)
+shape = SubResource("RectangleShape2D_pvodk")
+
+[node name="ball bounce" type="Area2D" parent="enmey" unique_id=1077240704]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enmey/ball bounce" unique_id=412155541]
+position = Vector2(20.371582, 20.727478)
+scale = Vector2(1, 0.9999998)
+shape = SubResource("RectangleShape2D_6xgwd")
+debug_color = Color(1, 1, 1, 0.41960785)
+
+[node name="top wall bounce" type="StaticBody2D" parent="." unique_id=1474031983]
+position = Vector2(-1, -86)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top wall bounce" unique_id=1139023289]
+position = Vector2(578.313, -74.343666)
+shape = SubResource("RectangleShape2D_xdn7w")
+
+[node name="lower bounce" type="StaticBody2D" parent="top wall bounce" unique_id=23063021]
+position = Vector2(-0.99999994, 984.00006)
+scale = Vector2(1, 1.2450415)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top wall bounce/lower bounce" unique_id=2045676347]
+position = Vector2(578.3125, -51.366577)
+scale = Vector2(0.99999976, 0.9999999)
+shape = SubResource("RectangleShape2D_h7tmf")
+
+[node name="scoring zone" type="Area2D" parent="." unique_id=205365985]
+position = Vector2(1235, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scoring zone" unique_id=1220105711]
+position = Vector2(-40.5, 319.5)
+shape = SubResource("RectangleShape2D_us87v")
+
+[node name="starting point" type="Marker2D" parent="." unique_id=320430606]
+position = Vector2(563, 311)
+
+[node name="damage zone" type="Area2D" parent="." unique_id=461251305]
+position = Vector2(-48, 316)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage zone" unique_id=409318147]
+position = Vector2(-552.765, -12.5)
+scale = Vector2(1.1947104, 25.600004)
+shape = SubResource("RectangleShape2D_0boax")
+
+[connection signal="body_entered" from="player/ball bounce" to="player" method="_on_ball_bounce_body_entered"]
+[connection signal="body_entered" from="enmey/ball bounce" to="enmey" method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="scoring zone" to="." method="_on_scoring_zone_area_entered"]
+[connection signal="area_entered" from="damage zone" to="." method="_on_damage_zone_area_entered"]

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bwxpnyvkjldro"]
+
+[ext_resource type="Script" uid="uid://dgne3jja7kjdv" path="res://underwater_1.gd" id="1_awfjw"]
+[ext_resource type="Texture2D" uid="uid://bqr3s8l3wuwon" path="res://pixil-frame-0-27.png" id="3_awfjw"]
+[ext_resource type="Texture2D" uid="uid://cw0i77ow80yug" path="res://water blood worn.png.png" id="4_awfjw"]
+[ext_resource type="AudioStream" uid="uid://bvu12erh7jqu4" path="res://gained xp.wav" id="4_pboxy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1uyrx"]
+size = Vector2(196.86871, 113.63593)
+
+[node name="enmeys" type="StaticBody2D" unique_id=2115195648]
+position = Vector2(1152, 299)
+scale = Vector2(0.32001, 0.440001)
+collision_mask = 2
+script = ExtResource("1_awfjw")
+
+[node name="dg" type="Label" parent="." unique_id=461013214]
+offset_left = 6.24976
+offset_top = -54.5453
+offset_right = 46.2498
+offset_bottom = -9.54533
+scale = Vector2(1.20544, 1.04072)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1739894299]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1770052027]
+position = Vector2(-95.30957, 4.545471)
+scale = Vector2(1.0000001, 1.0000017)
+shape = SubResource("RectangleShape2D_1uyrx")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=692613993]
+stream = ExtResource("4_pboxy")
+pitch_scale = 0.01
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1626373192]
+position = Vector2(-62.49805, 34.090836)
+emitting = false
+amount = 100
+texture = ExtResource("3_awfjw")
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, -100)
+initial_velocity_max = 135.98
+linear_accel_max = 100.0
+radial_accel_max = 100.0
+tangential_accel_max = 100.0
+damping_max = 100.0
+scale_amount_min = 0.01
+scale_amount_max = 0.1
+hue_variation_min = 1.0
+hue_variation_max = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2020956496]
+position = Vector2(-98.54628, 9.090885)
+scale = Vector2(0.22390252, 0.3262819)
+texture = ExtResource("4_awfjw")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

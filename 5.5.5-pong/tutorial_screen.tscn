@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://4alrdvmvcqdf"]
+
+[ext_resource type="Script" uid="uid://vghht5rugkc1" path="res://tutorial_screen.gd" id="1_w2oki"]
+[ext_resource type="Texture2D" uid="uid://b1gd2mlqcevm3" path="res://1777917324441.png" id="2_dpsjc"]
+[ext_resource type="FontFile" uid="uid://bxktkccsostle" path="res://AmericanTypewriter.ttc" id="3_mgsld"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_berrj"]
+font = ExtResource("3_mgsld")
+font_size = 30
+
+[node name="Tutorial screen" type="Node2D" unique_id=1807302738]
+script = ExtResource("1_w2oki")
+
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=513869618]
+position = Vector2(573.5, 324)
+scale = Vector2(18.921875, 11.125)
+texture = ExtResource("2_dpsjc")
+
+[node name="Text" type="Label" parent="." unique_id=1788663923]
+offset_right = 1109.0
+offset_bottom = 375.0
+text = "Welcome to Rouge Pong! How to Play:
+Move- W (up) or S (down)
+The goal of the game is to hit enemies with the pong ball to get points.
+After you defeat two enemies you get a power-up.
+To claim a power-up Left Click then continue to battle your way through
+out the waves. To pause the game press PAUSE in game."
+label_settings = SubResource("LabelSettings_berrj")
+
+[node name="Back to Menu" type="Button" parent="." unique_id=1678194307]
+offset_left = 686.0
+offset_top = 354.0
+offset_right = 914.0
+offset_bottom = 415.0
+text = "Back to Menu"
+
+[node name="test" type="Button" parent="." unique_id=715651140]
+offset_left = 329.0
+offset_top = 360.0
+offset_right = 417.0
+offset_bottom = 421.0
+text = "BEGIN"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1558504702]
+position = Vector2(583, 327)
+zoom = Vector2(1.45, 1.45)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=825678840]
+offset_left = -566.0
+offset_top = -379.0
+offset_right = -2.0
+offset_bottom = 1009.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=2059634266]
+offset_left = 1154.0
+offset_top = -393.0
+offset_right = 2083.0
+offset_bottom = 995.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=2141501199]
+offset_left = -63.999878
+offset_top = -1.0
+offset_right = 344.55344
+offset_bottom = 1387.0
+rotation = -1.5715746
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=2013851935]
+offset_left = -82.67271
+offset_top = 1127.554
+offset_right = 387.88144
+offset_bottom = 2515.554
+rotation = -1.5715746
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="Back to Menu" to="." method="_on_back_to_menu_pressed"]
+[connection signal="pressed" from="test" to="." method="_on_test_pressed"]

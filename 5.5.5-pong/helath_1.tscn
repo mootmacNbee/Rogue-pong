@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://v4jy5a70hbic"]
+
+[ext_resource type="Texture2D" uid="uid://br8rogofumaxk" path="res://2d sprites/hart.png" id="1_0nf4c"]
+[ext_resource type="Script" uid="uid://bnjugyrtg3q0p" path="res://helath_1.gd" id="2_55d56"]
+
+[node name="helath1" type="Sprite2D" unique_id=2111657825]
+position = Vector2(34, 623)
+scale = Vector2(3.9979556, 3.0754168)
+texture = ExtResource("1_0nf4c")
+script = ExtResource("2_55d56")
+
+[node name="hp2" type="Sprite2D" parent="." unique_id=476675589]
+position = Vector2(16.758566, -0.3251592)
+texture = ExtResource("1_0nf4c")
+
+[node name="hp3" type="Sprite2D" parent="." unique_id=1435367347]
+position = Vector2(34.017387, 0)
+texture = ExtResource("1_0nf4c")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1893409560]

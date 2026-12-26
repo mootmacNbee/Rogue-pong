@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://dken157b1dw81"]
+
+[ext_resource type="Script" uid="uid://c4ftsgb4lotqw" path="res://level_menu.gd" id="1_njosx"]
+[ext_resource type="Texture2D" uid="uid://b1gd2mlqcevm3" path="res://1777917324441.png" id="2_uk8fj"]
+[ext_resource type="Texture2D" uid="uid://bfefhwo4hw6be" path="res://pixil-frame-0-18.png" id="3_5spfj"]
+[ext_resource type="Texture2D" uid="uid://c2vgkn2onjvgu" path="res://back2.png" id="3_uk8fj"]
+[ext_resource type="Texture2D" uid="uid://blw67gtanypd3" path="res://pixil-frame-0-19.png" id="4_8tdi7"]
+[ext_resource type="AudioStream" uid="uid://b5ypp7kyhqyrn" path="res://Sound FX Starter Pack Vol. 1/Motions and Impacts/Swoosh Machines.wav" id="6_4134s"]
+[ext_resource type="AudioStream" uid="uid://clfmog01siqpc" path="res://Sound FX Starter Pack Vol. 1/Motions and Impacts/Swoosh Thunder.wav" id="7_2j0qd"]
+[ext_resource type="AudioStream" uid="uid://djgm42u0xv4op" path="res://Sound FX Starter Pack Vol. 1/Motions and Impacts/Whoosh Gong.wav" id="8_2i873"]
+[ext_resource type="AudioStream" uid="uid://dmpjjeawtt48c" path="res://Sound FX Starter Pack Vol. 1/Motions and Impacts/Whoosh Cyberwave.wav" id="9_145ts"]
+
+[sub_resource type="Gradient" id="Gradient_njosx"]
+offsets = PackedFloat32Array(0, 0.5421687, 1)
+colors = PackedColorArray(0.3145365, 0.079711415, 3.6098065e-08, 1, 0.1241093, 0.6368741, 1.4243515e-08, 1, 0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3yo6j"]
+gradient = SubResource("Gradient_njosx")
+fill_from = Vector2(0.5586957, 0.8065217)
+fill_to = Vector2(0.5347826, 0)
+
+[sub_resource type="Gradient" id="Gradient_uk8fj"]
+colors = PackedColorArray(0.12773594, 0.12773594, 0.12773594, 1, 0.5469679, 0.546968, 0.5469679, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8v835"]
+gradient = SubResource("Gradient_uk8fj")
+fill_from = Vector2(0.041304346, 0.4326087)
+
+[sub_resource type="Gradient" id="Gradient_8tdi7"]
+offsets = PackedFloat32Array(0, 0.28313252, 1)
+colors = PackedColorArray(0.34759915, 0.26581854, 9.62615e-08, 1, 0.99999994, 0.829154, 0.370676, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jwt5l"]
+gradient = SubResource("Gradient_8tdi7")
+fill_from = Vector2(0, 0.5304348)
+fill_to = Vector2(0.9956522, 0)
+
+[sub_resource type="Gradient" id="Gradient_5spfj"]
+colors = PackedColorArray(0, 0, 0.4862745, 1, 0, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b56i2"]
+gradient = SubResource("Gradient_5spfj")
+fill_from = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_m56ye"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rii3i"]
+gradient = SubResource("Gradient_m56ye")
+fill_from = Vector2(1, 0)
+
+[sub_resource type="Animation" id="Animation_8043g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D7:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("GradientTexture2D_rii3i")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D7:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4134s"]
+resource_name = "reverse"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D7:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gdgit"]
+resource_name = "tran"
+length = 2.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D7:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.6333333, 1.0666667, 1.6, 2.1666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("GradientTexture2D_rii3i"), SubResource("GradientTexture2D_rii3i"), SubResource("GradientTexture2D_rii3i"), SubResource("GradientTexture2D_rii3i"), SubResource("GradientTexture2D_rii3i"), SubResource("GradientTexture2D_rii3i")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D7:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.6, 1.0333333, 1.4666667, 1.8666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 0.3882353), Color(1, 1, 1, 0.6745098), Color(1, 1, 1, 0.9529412), Color(1, 1, 1, 0.9529412)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_blc8r"]
+_data = {
+&"RESET": SubResource("Animation_8043g"),
+&"reverse": SubResource("Animation_4134s"),
+&"tran": SubResource("Animation_gdgit")
+}
+
+[node name="level menu" type="Node2D" unique_id=642868639]
+script = ExtResource("1_njosx")
+
+[node name="background" type="Sprite2D" parent="." unique_id=816812848]
+position = Vector2(658, 587.5)
+scale = Vector2(45.8125, 28.609377)
+texture = ExtResource("2_uk8fj")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=1484109524]
+position = Vector2(537.3199, 433.87958)
+scale = Vector2(0.36022252, 0.24086021)
+texture = ExtResource("3_uk8fj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1253099582]
+position = Vector2(649.49994, 94.499985)
+scale = Vector2(5.484375, 1.5156251)
+texture = SubResource("GradientTexture2D_3yo6j")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1625445183]
+position = Vector2(625, 207)
+scale = Vector2(4.53125, 1.6875)
+texture = SubResource("GradientTexture2D_8v835")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=300618761]
+position = Vector2(500.5, 539.5)
+scale = Vector2(3.546875, 1.609375)
+texture = SubResource("GradientTexture2D_jwt5l")
+
+[node name="Button" type="Button" parent="." unique_id=733938080]
+offset_left = 471.0
+offset_top = 45.0
+offset_right = 828.0
+offset_bottom = 151.0
+text = "Level 1
+Earth"
+
+[node name="Button2" type="Button" parent="." unique_id=720922176]
+offset_left = 481.0
+offset_top = 152.0
+offset_right = 771.0
+offset_bottom = 260.0
+text = "Level 2
+Underground"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=829180338]
+position = Vector2(565, 317)
+scale = Vector2(4.21875, 1.59375)
+texture = SubResource("GradientTexture2D_b56i2")
+
+[node name="Button3" type="Button" parent="." unique_id=893439439]
+offset_left = 431.0
+offset_top = 264.0
+offset_right = 703.0
+offset_bottom = 374.0
+text = "Level 3
+Underwater"
+
+[node name="Button4" type="Button" parent="." unique_id=2133651858]
+offset_left = 405.0
+offset_top = 381.0
+offset_right = 666.0
+offset_bottom = 487.0
+text = "Level 4
+Space"
+
+[node name="Button5" type="Button" parent="." unique_id=408568547]
+offset_left = 382.0
+offset_top = 489.0
+offset_right = 615.0
+offset_bottom = 595.0
+text = "Level 5
+Sun"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=776200009]
+visible = false
+position = Vector2(1559.0001, 283)
+scale = Vector2(7.015625, 8.171875)
+texture = ExtResource("3_5spfj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Sprite2D" unique_id=704569239]
+position = Vector2(-3.2784119, 54.455067)
+texture = ExtResource("4_8tdi7")
+
+[node name="back" type="Button" parent="." unique_id=1796619152]
+offset_left = 904.0
+offset_top = 50.0
+offset_right = 1203.0
+offset_bottom = 174.0
+text = "back"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=999163263]
+position = Vector2(593, 319)
+zoom = Vector2(0.855, 0.855)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1224825003]
+libraries/ = SubResource("AnimationLibrary_blc8r")
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=1289816225]
+position = Vector2(658.50006, 591.00006)
+scale = Vector2(45.64063, 28.468748)
+texture = SubResource("GradientTexture2D_rii3i")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=249118453]
+stream = ExtResource("6_4134s")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1253048432]
+stream = ExtResource("7_2j0qd")
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=607761248]
+stream = ExtResource("8_2i873")
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="." unique_id=1295860486]
+stream = ExtResource("9_145ts")
+
+[node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="." unique_id=321067892]
+stream = ExtResource("7_2j0qd")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="Button5" to="." method="_on_button_5_pressed"]
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]
